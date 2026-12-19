@@ -3,7 +3,7 @@
 > 克制、高可读性的编辑刊物式视觉与代码基础层。  
 > 以 **W3C / DTCG JSON** 为统一交接契约，面向人类设计师、前端工程师与 AI Coding Agent 的设计系统目录。
 
-## 当前阶段（Maturity Status）
+## 当前阶段
 
 | 模块 | 路径 | 状态 | 说明 |
 | :--- | :--- | :--- | :--- |
@@ -96,7 +96,7 @@ design-system/
 - **组件铁律**：组件样式只接 `var(--token)`，代码里不许出现 hex 色值或硬编码 `px`。
 - **单向依赖铁律**：`design-system/` 自成一体，只被产品或 `docs-site/` 引用，**绝不反向 import 产品的任何业务组件、样式或常量**。
 
-## 变更策略（SemVer 治理）
+## 变更策略
 
 | 变更场景 | 版本等级 | 说明 |
 | :--- | :--- | :--- |
@@ -106,5 +106,5 @@ design-system/
 
 ## 给 AI Coding Agent 的接入说明
 
-- 完整提示词模板与反例清单（Anti-Patterns）见预览站 **AI Onboarding** 页面（`docs-site/docs/ai-onboarding.mdx`）。
+- System Prompt 模板与 Anti-Patterns 见预览站 **AI Guide** 页面（`docs-site/src/pages/ai-onboarding.mdx`）。
 - 机器可读全量摘要见 `docs-site/static/llms.txt`。

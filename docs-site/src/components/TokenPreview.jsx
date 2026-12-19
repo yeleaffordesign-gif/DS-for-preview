@@ -111,15 +111,15 @@ export function TokenSummaryCards() {
     <div className={styles.kpiGrid}>
       <Link className={styles.kpiCard} to="/tokens/color">
         <div className={styles.kpiTop}>
-          <span className={styles.kpiLabel}>Color 颜色</span>
+          <span className={styles.kpiLabel}>Color</span>
           <span className={styles.kpiArrow}>→</span>
         </div>
         <div className={styles.kpiValue}>{colorCount}</div>
-        <div className={styles.kpiMeta}>gray · green · WCAG 对比度</div>
+        <div className={styles.kpiMeta}>gray · green · WCAG Contrast</div>
       </Link>
       <Link className={styles.kpiCard} to="/tokens/dimension">
         <div className={styles.kpiTop}>
-          <span className={styles.kpiLabel}>Dimension 尺寸</span>
+          <span className={styles.kpiLabel}>Dimension</span>
           <span className={styles.kpiArrow}>→</span>
         </div>
         <div className={styles.kpiValue}>{dimensionCount}</div>
@@ -127,7 +127,7 @@ export function TokenSummaryCards() {
       </Link>
       <Link className={styles.kpiCard} to="/tokens/typography">
         <div className={styles.kpiTop}>
-          <span className={styles.kpiLabel}>Typography 字体</span>
+          <span className={styles.kpiLabel}>Typography</span>
           <span className={styles.kpiArrow}>→</span>
         </div>
         <div className={styles.kpiValue}>{fontCount}</div>
