@@ -1,0 +1,19 @@
+---
+id: color
+title: Color 颜色
+sidebar_position: 1
+---
+
+import {ColorPaletteSection, ContrastMatrix} from '@site/src/components/TokenPreview';
+
+# Color 颜色
+
+所有颜色均来自 `design-system/tokens/primitive/primitive.json`，按明度从浅到深以 `100 / 200 / 300…` 顺序编号。点击色块复制 hex 值，点击路径复制点分 token 名。
+
+<ColorPaletteSection />
+
+## WCAG 2.1 对比度速查
+
+以下对比度基于当前实色字面值自动计算，便于下一步做 `semantic.json` 的前景/背景配对验证：
+
+<ContrastMatrix />

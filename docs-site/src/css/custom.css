@@ -1,0 +1,33 @@
+/**
+ * Docusaurus theme customization aligned with the Design System palette
+ * (#2d5a3d brand green, #fafaf7 paper canvas, #1a1a1a primary ink).
+ */
+:root {
+  --ifm-color-primary: #2d5a3d;
+  --ifm-color-primary-dark: #274f35;
+  --ifm-color-primary-darker: #244a32;
+  --ifm-color-primary-darkest: #1d3d29;
+  --ifm-color-primary-light: #336645;
+  --ifm-color-primary-lighter: #366c49;
+  --ifm-color-primary-lightest: #407f56;
+  --ifm-background-color: #fafaf7;
+  --ifm-navbar-background-color: #ffffff;
+  --ifm-footer-background-color: #ffffff;
+  --ifm-font-color-base: #1a1a1a;
+  --ifm-code-font-size: 92%;
+  --docusaurus-highlighted-code-line-bg: rgba(45, 90, 61, 0.08);
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #6cb485;
+  --ifm-color-primary-dark: #58a974;
+  --ifm-color-primary-darker: #4ea26b;
+  --ifm-color-primary-darkest: #408558;
+  --ifm-color-primary-light: #80bf96;
+  --ifm-color-primary-lighter: #8bc59f;
+  --ifm-color-primary-lightest: #aad6b9;
+  --ifm-background-color: #161716;
+  --ifm-navbar-background-color: #1c1e1c;
+  --ifm-footer-background-color: #1c1e1c;
+  --docusaurus-highlighted-code-line-bg: rgba(108, 180, 133, 0.16);
+}

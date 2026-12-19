@@ -1,0 +1,44 @@
+---
+slug: /
+id: intro
+title: Overview 概览
+sidebar_position: 1
+---
+
+import {TokenSummaryCards} from '@site/src/components/TokenPreview';
+
+# Design System 文档预览
+
+本站点位于仓库根目录的 `docs-site/`，与 `design-system/` 平级，直接读取 `design-system/tokens/primitive/primitive.json` 实时渲染所有 Design Tokens——保持 `design-system/` 目录完全干净独立。
+
+<TokenSummaryCards />
+
+:::info 真源与派生边界
+1. **设计侧真源**：Figma variables（或其他上游设计工具），负责设计端维护与导出。
+2. **仓库 / AI 侧单一真源**：`design-system/tokens/`（DTCG JSON）。所有代码编译、文档预览与 AI 消费都以这里为唯一输入契约。
+3. **纯派生产物（禁止手改）**：`design-system/build/`（由 Style Dictionary 编译生成的 `tokens.css` 等）。
+
+一句话：**Figma（设计真源）→ 导出 → `tokens/`（代码/AI 侧真源）→ 编译 → `build/`（再派生·只读）→ 产品消费**。
+:::
+
+## 目录分工
+
+```text
+DS-for-preview/
+├── design-system/                 # 设计系统本体（独立可拆分）
+│   ├── tokens/
+│   │   ├── primitive/
+│   │   │   └── primitive.json     # ← 本站点直接消费的 DTCG 真源
+│   │   ├── semantic/
+│   │   └── component/
+│   ├── build/                     # Style Dictionary 编译产物（只读）
+│   ├── components/                # 基础组件库
+│   └── README.md
+└── docs-site/                     # Docusaurus 文档与可视化预览站
+```
+
+## 工程铁律
+
+- **组件只消费变量**：样式只接 `var(--token)`，代码里不出现 hex 或硬编码 `px`。
+- **命名即契约**：所有 token 命名遵循 `name-is-contract`。
+- **单向依赖**：`design-system/` 绝不反向 import 产品或 `docs-site/` 的任何文件。
