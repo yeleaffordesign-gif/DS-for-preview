@@ -8,16 +8,16 @@
   /* Semantic surface & ink aliases mapped directly from primitive tokens */
   --ui-bg: var(--ds-color-gray-200);
   --ui-surface: var(--ds-color-gray-100);
-  --ui-surface-subtle: rgba(26, 26, 26, 0.03);
-  --ui-surface-hover: rgba(26, 26, 26, 0.05);
-  --ui-border: rgba(26, 26, 26, 0.09);
-  --ui-border-strong: rgba(26, 26, 26, 0.18);
+  --ui-surface-subtle: var(--ds-color-gray-alpha-100);
+  --ui-surface-hover: var(--ds-color-gray-alpha-200);
+  --ui-border: var(--ds-color-gray-alpha-300);
+  --ui-border-strong: var(--ds-color-gray-alpha-400);
   --ui-text-primary: var(--ds-color-gray-500);
   --ui-text-secondary: var(--ds-color-gray-400);
   --ui-text-muted: var(--ds-color-gray-300);
   --ui-accent: var(--ds-color-green-100);
-  --ui-accent-soft: rgba(45, 90, 61, 0.09);
-  --ui-accent-border: rgba(45, 90, 61, 0.28);
+  --ui-accent-soft: var(--ds-color-green-alpha-100);
+  --ui-accent-border: var(--ds-color-green-alpha-200);
   --ui-btn-solid-bg: var(--ds-color-gray-500);
   --ui-btn-solid-fg: var(--ds-color-gray-200);
 
@@ -43,8 +43,7 @@
   --ifm-table-border-color: var(--ui-border);
   --ifm-table-stripe-background: transparent;
 
-  --ifm-font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
-    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --ifm-font-family-base: var(--ds-font-family-sans);
   --ifm-font-family-monospace: ui-monospace, 'SFMono-Regular', Menlo, Monaco,
     Consolas, monospace;
 

@@ -4,8 +4,9 @@
   "private": true,
   "scripts": {
     "sync:tokens": "node scripts/generate-token-vars.mjs",
+    "check:tokens": "npm run sync:tokens && node scripts/check-tokens.mjs",
     "prestart": "npm run sync:tokens",
-    "prebuild": "npm run sync:tokens",
+    "prebuild": "npm run check:tokens",
     "docusaurus": "docusaurus",
     "start": "docusaurus start",
     "build": "docusaurus build",

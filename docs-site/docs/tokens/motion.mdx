@@ -1,0 +1,28 @@
+---
+id: motion
+title: Motion
+sidebar_position: 4
+---
+
+import {
+  MotionDurationSection,
+  MotionEasingSection,
+} from '@site/src/components/TokenPreview';
+
+# Motion
+
+动效采用 **W3C DTCG 跨平台格式**（`duration` + `cubicBezier`）：时长以毫秒数作阶梯键，支持未来在任意区间无痛插阶而不破坏 `name-is-contract`；缓动曲线以标准 4 位贝塞尔数组存储，可同时编译到 CSS、JS 与原生移动端。
+
+## Duration
+
+点击任意一行或点击「全部演示」实时感受每档时长节奏：
+
+<MotionDurationSection />
+
+## Easing
+
+<MotionEasingSection />
+
+:::info Accessibility（prefers-reduced-motion）
+当系统开启「减弱动态效果」时，编译产物自动将所有 `--ds-motion-duration-*` 覆写为 `0.01ms`，无需业务组件逐个手写降级逻辑。
+:::

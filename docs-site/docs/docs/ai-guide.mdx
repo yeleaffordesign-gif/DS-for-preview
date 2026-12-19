@@ -1,6 +1,7 @@
 ---
+id: ai-guide
 title: AI Guide
-description: 面向 AI Coding Agent 的 Design System 消费规则、Anti-Patterns 与 llms.txt
+sidebar_position: 3
 ---
 
 # AI Guide
@@ -8,7 +9,7 @@ description: 面向 AI Coding Agent 的 Design System 消费规则、Anti-Patter
 > 本设计系统采用人机双读架构，面向 Cursor、Claude Code、Antigravity 等 AI Coding Agent 提供零歧义的输入契约。
 
 :::tip llms.txt
-AI 工具可直接读取静态摘要文件：[`/llms.txt`](pathname:///llms.txt)（包含仓库结构、当前阶段边界、全部 42 个 primitive tokens 与约束清单）。
+AI 工具可直接读取静态摘要文件：[`/llms.txt`](pathname:///llms.txt)（包含仓库结构、当前阶段边界、全部 62 个 primitive tokens 与约束清单）。
 :::
 
 ## 1. System Prompt
@@ -23,11 +24,11 @@ AI 工具可直接读取静态摘要文件：[`/llms.txt`](pathname:///llms.txt)
    - 绝不手改 `design-system/tokens/`（在 Figma 流程中为只读导出产物）与 `design-system/build/` 下任何文件。
 
 2. 当前阶段诚实原则（重要）：
-   - 当前仓库仅落地了 42 个 Primitive Tokens（`color` 6 / `dimension` 15 / `font` 21）。
-   - `tokens/semantic/semantic.json`、`build/tokens.css` 与 `components/` 尚未生成；**严禁编造或 import 尚未存在的 CSS 变量名、文件路径或 npm 包**。
+   - 当前仓库仅落地了 62 个 Primitive Tokens（`color` 13 / `dimension` 16 / `font` 28 / `motion` 5）。
+   - `tokens/semantic/semantic.json`、`build/css/index.css` 与 `components/` 尚未生成；**严禁编造或 import 尚未存在的 CSS 变量名、文件路径或 npm 包**。
 
 3. 样式与架构铁律：
-   - 当 `build/tokens.css` 就绪后，业务与组件样式必须只使用 `var(--token)`，禁止出现硬编码 hex 色值或硬编码 `px`。
+   - 当 `build/css/index.css` 就绪后，业务与组件样式必须只使用 `var(--token)`，禁止出现硬编码 hex 色值或硬编码 `px`。
    - 一旦 `semantic.json` 落地，业务代码只能消费 Semantic 层 token，不得直接消费 Primitive 层。
    - 保持单向依赖：`design-system/` 内绝不反向 import 任何产品业务代码或 `docs-site/` 文件。
    - 所有 token 命名遵循 `name-is-contract`，未经人工确认不得擅自重命名或合并近似值。
@@ -40,8 +41,8 @@ AI 工具可直接读取静态摘要文件：[`/llms.txt`](pathname:///llms.txt)
 | 反例（❌ 禁止） | 正确做法（✅ 遵循） | 原因 |
 | :--- | :--- | :--- |
 | 在业务样式中写 `color: #1a1a1a; padding: 16px;` | 查表引用 token（当前查阅 `primitive.json`，编译就绪后使用 `var(--token)`） | 硬编码会切断与真源的同步链路 |
-| 直接修改 `design-system/tokens/*.json` 或 `build/tokens.css` 来调色 | 在 Figma variables 中修改 → 导出覆盖 `tokens/` → 重新编译 `build/` | 仓库侧盲改会导致设计与代码分叉 |
-| 看到 README 里的概念就生成 `import { Button } from 'ds'` | 先检查仓库真实文件与阶段状态表，只使用已落地的资产 | 防止 AI 产生“文档幻觉”生成不可运行代码 |
+| 直接修改 `design-system/tokens/*.json` 或 `build/css/index.css` 来调色 | 在 Figma variables 中修改 → 导出覆盖 `tokens/` → 重新编译 `build/` | 仓库侧盲改会导致设计与代码分叉 |
+| 看到文档里的规划就生成 `import { Button } from 'ds'` | 先检查仓库真实文件与阶段状态表，只使用已落地的资产 | 防止 AI 产生“文档幻觉”生成不可运行代码 |
 | 把 `font.size.1`（`11px`）或 `font.size.2`（`12px`）用于大段正文 | 正文基准使用 `font.size.5`（`15px`）配 `font.lineHeight.4`（`1.7`） | `11px` 仅用于眉标 / 小标签，正文可读性底线为 `14px–15px` |
 | 用 `color.gray.300`（`#8e8e87`）作为正文主色放在 `#fafaf7` 上 | 主正文用 `color.gray.500`（`#1a1a1a`，16.7:1），次级说明用 `color.gray.400`（`#5a5a55`，6.6:1） | `#8e8e87` 在 `#fafaf7` 上对比度仅 3.17:1，不满足正文 WCAG AA |
 | 在 `design-system/` 内 import 产品业务常量或 `docs-site/` 工具 | 严格单向依赖：只有产品和 `docs-site/` 消费 `design-system/` | 保证 `design-system/` 随时可独立拆分为单独仓库 |

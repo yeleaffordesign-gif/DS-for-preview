@@ -1,52 +1,12 @@
 import React, {useState} from 'react';
-import Link from '@docusaurus/Link';
 import CodeBlock from '@theme/CodeBlock';
 import primitiveTokens from '../../../design-system/tokens/primitive/primitive.json';
+import {
+  TOKEN_NOTES as NOTES,
+  formatTokenCssValue,
+  pathToCssVar,
+} from './tokenUtils';
 import styles from './TokenPreview.module.css';
-
-const NOTES = {
-  'color.gray.100': '卡片 / 浮层表面背景',
-  'color.gray.200': '全站米白底色',
-  'color.gray.300': '弱化文字 / 元信息',
-  'color.gray.400': '次级正文 / 说明文字',
-  'color.gray.500': '正文主色 / 标题',
-  'color.green.100': '品牌绿 / 链接 / 强调',
-  'dimension.radius.1': '进度条 / 极细标记',
-  'dimension.radius.2': '常规容器',
-  'dimension.radius.3': '卡片 / 图框',
-  'dimension.radius.4': '大图框',
-  'dimension.radius.5': '胶囊按钮 / pill',
-  'dimension.layout.1': '正文最大宽容器',
-  'font.size.1': '眉标 / 小标签',
-  'font.size.2': '辅助文字',
-  'font.size.3': '元信息 / 页脚',
-  'font.size.4': '紧凑正文',
-  'font.size.5': '正文基准',
-  'font.size.6': '加大正文',
-  'font.size.7': '四级标题',
-  'font.weight.1': 'Light',
-  'font.weight.2': 'Regular',
-  'font.weight.3': 'Medium',
-  'font.lineHeight.1': '展示大标题',
-  'font.lineHeight.2': '中标题',
-  'font.lineHeight.3': '标准行高',
-  'font.lineHeight.4': '正文基准',
-  'font.lineHeight.5': '长文阅读',
-  'font.letterSpacing.1': '展示大字收紧',
-  'font.letterSpacing.2': '标题 / 加大正文',
-  'font.letterSpacing.3': '默认字距',
-  'font.letterSpacing.4': '略宽',
-  'font.letterSpacing.5': '较宽',
-  'font.letterSpacing.6': '眉标 / 小标签',
-};
-
-function countLeaves(node) {
-  if (!node || typeof node !== 'object') return 0;
-  if ('$value' in node) return 1;
-  return Object.entries(node)
-    .filter(([k]) => !k.startsWith('$'))
-    .reduce((acc, [, v]) => acc + countLeaves(v), 0);
-}
 
 function hexToRgb(hex) {
   const h = hex.replace('#', '');
@@ -85,231 +45,19 @@ function useCopyToast() {
   return {copied, copy};
 }
 
-export function HeroActions() {
+function CopyVarButton({path, copy}) {
+  const cssVar = pathToCssVar(path);
   return (
-    <div className={styles.heroActions}>
-      <Link className={styles.btnPrimary} to="/tokens/color">
-        浏览 Primitive Tokens →
-      </Link>
-      <Link className={styles.btnOutline} to="/readme">
-        README 契约
-      </Link>
-      <Link className={styles.btnOutline} to="/ai-onboarding">
-        AI 接入指南
-      </Link>
-    </div>
-  );
-}
-
-export function TokenSummaryCards() {
-  const colorCount = countLeaves(primitiveTokens.color);
-  const dimensionCount = countLeaves(primitiveTokens.dimension);
-  const fontCount = countLeaves(primitiveTokens.font);
-  const totalCount = colorCount + dimensionCount + fontCount;
-
-  return (
-    <div className={styles.kpiGrid}>
-      <Link className={styles.kpiCard} to="/tokens/color">
-        <div className={styles.kpiTop}>
-          <span className={styles.kpiLabel}>Color</span>
-          <span className={styles.kpiArrow}>→</span>
-        </div>
-        <div className={styles.kpiValue}>{colorCount}</div>
-        <div className={styles.kpiMeta}>gray · green · WCAG Contrast</div>
-      </Link>
-      <Link className={styles.kpiCard} to="/tokens/dimension">
-        <div className={styles.kpiTop}>
-          <span className={styles.kpiLabel}>Dimension</span>
-          <span className={styles.kpiArrow}>→</span>
-        </div>
-        <div className={styles.kpiValue}>{dimensionCount}</div>
-        <div className={styles.kpiMeta}>space · radius · layout</div>
-      </Link>
-      <Link className={styles.kpiCard} to="/tokens/typography">
-        <div className={styles.kpiTop}>
-          <span className={styles.kpiLabel}>Typography</span>
-          <span className={styles.kpiArrow}>→</span>
-        </div>
-        <div className={styles.kpiValue}>{fontCount}</div>
-        <div className={styles.kpiMeta}>size · weight · leading · tracking</div>
-      </Link>
-      <Link className={styles.kpiCard} to="/tokens/raw-json">
-        <div className={styles.kpiTop}>
-          <span className={styles.kpiLabel}>Primitive 总计</span>
-          <span className={styles.kpiArrow}>→</span>
-        </div>
-        <div className={styles.kpiValue}>{totalCount}</div>
-        <div className={styles.kpiMeta}>查看 primitive.json 原文</div>
-      </Link>
-    </div>
-  );
-}
-
-export function EditorialSpecimen() {
-  const [xray, setXray] = useState(false);
-  const c = primitiveTokens.color;
-  const d = primitiveTokens.dimension;
-  const f = primitiveTokens.font;
-
-  return (
-    <div className={styles.specimenWrap}>
-      <div className={styles.specimenBar}>
-        <div className={styles.segmented} role="tablist" aria-label="Specimen view mode">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={!xray}
-            className={!xray ? styles.segTabActive : styles.segTab}
-            onClick={() => setXray(false)}>
-            Preview
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={xray}
-            className={xray ? styles.segTabActive : styles.segTab}
-            onClick={() => setXray(true)}>
-            Token X-Ray
-          </button>
-        </div>
-        <span className={styles.specimenNote}>
-          Powered by --ds-* primitive tokens
-        </span>
-      </div>
-
-      <div className={styles.specimenFrame}>
-        <div
-          className={styles.specimenCanvas}
-          style={{background: c.gray['200'].$value}}>
-          {xray && (
-            <div className={styles.xrayTag}>
-              canvas: color.gray.200 ({c.gray['200'].$value}) · pad: dimension.space.6 ({d.space['6'].$value})
-            </div>
-          )}
-
-          <article
-            className={styles.specimenCard}
-            style={{
-              background: c.gray['100'].$value,
-              borderRadius: d.radius['3'].$value,
-              padding: d.space['5'].$value,
-            }}>
-            {xray && (
-              <div className={styles.xrayTag}>
-                surface: color.gray.100 ({c.gray['100'].$value}) · radius: dimension.radius.3 ({d.radius['3'].$value})
-              </div>
-            )}
-
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: d.space['3'].$value,
-                marginBottom: d.space['3'].$value,
-                flexWrap: 'wrap',
-              }}>
-              <span
-                style={{
-                  display: 'inline-block',
-                  fontSize: f.size['1'].$value,
-                  fontWeight: f.weight['3'].$value,
-                  letterSpacing: f.letterSpacing['6'].$value,
-                  textTransform: 'uppercase',
-                  color: c.gray['100'].$value,
-                  background: c.green['100'].$value,
-                  borderRadius: d.radius['5'].$value,
-                  padding: `${d.space['1'].$value} ${d.space['3'].$value}`,
-                }}>
-                DESIGN TOKENS · ISSUE 01
-              </span>
-              <span
-                style={{
-                  fontSize: f.size['3'].$value,
-                  color: c.gray['300'].$value,
-                }}>
-                2026 · Editorial System
-              </span>
-            </div>
-
-            {xray && (
-              <div className={styles.xrayRow}>
-                <span className={styles.xrayTag}>
-                  badge: color.green.100 · radius.5 (100px) · font.size.1 (11px) · letterSpacing.6 (0.12em)
-                </span>
-                <span className={styles.xrayTag}>
-                  meta: color.gray.300 · font.size.3 (13px)
-                </span>
-              </div>
-            )}
-
-            <h3
-              style={{
-                margin: `0 0 ${d.space['2'].$value} 0`,
-                color: c.gray['500'].$value,
-                fontSize: f.size['7'].$value,
-                fontWeight: f.weight['3'].$value,
-                lineHeight: f.lineHeight['2'].$value,
-                letterSpacing: f.letterSpacing['2'].$value,
-              }}>
-              从原子字面值到人机共读的设计契约
-            </h3>
-
-            {xray && (
-              <div className={styles.xrayTag}>
-                title: color.gray.500 ({c.gray['500'].$value}) · font.size.7 (20px) · weight.3 (500) · lineHeight.2 (1.35)
-              </div>
-            )}
-
-            <p
-              style={{
-                margin: `0 0 ${d.space['4'].$value} 0`,
-                color: c.gray['400'].$value,
-                fontSize: f.size['5'].$value,
-                fontWeight: f.weight['2'].$value,
-                lineHeight: f.lineHeight['4'].$value,
-              }}>
-              米白纸底、克制的暖灰字阶与森林绿强调色共同构成高可读性的编辑刊物体验。每个数值都源于 DTCG JSON 真源，供设计师、工程师与 AI Agent 共同消费。
-            </p>
-
-            {xray && (
-              <div className={styles.xrayTag}>
-                body: color.gray.400 ({c.gray['400'].$value}) · font.size.5 (15px) · weight.2 (400) · lineHeight.4 (1.7)
-              </div>
-            )}
-
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: d.space['3'].$value,
-                paddingTop: d.space['3'].$value,
-                borderTop: '1px solid rgba(26, 26, 26, 0.08)',
-                flexWrap: 'wrap',
-              }}>
-              <span
-                style={{
-                  fontSize: f.size['2'].$value,
-                  color: c.gray['300'].$value,
-                }}>
-                42 Primitive Tokens · W3C DTCG
-              </span>
-              <Link
-                to="/tokens/color"
-                style={{
-                  fontSize: f.size['4'].$value,
-                  fontWeight: f.weight['3'].$value,
-                  color: c.green['100'].$value,
-                  textDecoration: 'none',
-                }}>
-                浏览色板与对比度 →
-              </Link>
-            </div>
-          </article>
-        </div>
-      </div>
-    </div>
+    <button
+      type="button"
+      className={styles.copyChip}
+      onClick={(e) => {
+        e.stopPropagation();
+        copy(`var(${cssVar})`);
+      }}
+      title={`复制 var(${cssVar})`}>
+      复制 var
+    </button>
   );
 }
 
@@ -335,7 +83,7 @@ export function ColorPaletteSection() {
           const path = `color.${hue}.${step}`;
           return (
             !q ||
-            path.includes(q) ||
+            path.toLowerCase().includes(q) ||
             obj.$value.toLowerCase().includes(q) ||
             (NOTES[path] || '').toLowerCase().includes(q)
           );
@@ -347,26 +95,43 @@ export function ColorPaletteSection() {
             <div className={styles.groupHeading}>
               <span>{hue}</span>
               <span className={styles.groupPath}>color.{hue}.*</span>
+              {hue === 'greenAlpha' && (
+                <span className={styles.groupNote}>
+                  基色 rgb(33,92,51) · 待与 color.green.100 (#2d5a3d) 对账
+                </span>
+              )}
             </div>
             <div className={styles.swatchGrid}>
               {entries.map(([step, obj]) => {
                 const path = `color.${hue}.${step}`;
-                const cssVar = `--color-${hue}-${step}`;
-                const hex = obj.$value;
-                const ratioWhite = contrastRatio(hex, '#ffffff').toFixed(2);
-                const textColor = relLuminance(hex) > 0.45 ? '#1a1a1a' : '#ffffff';
+                const val = obj.$value;
+                const isHex = typeof val === 'string' && val.startsWith('#');
+                const ratioWhite = isHex ? contrastRatio(val, '#ffffff').toFixed(2) : null;
+                const textColor = isHex
+                  ? relLuminance(val) > 0.45
+                    ? '#1a1a1a'
+                    : '#ffffff'
+                  : '#1a1a1a';
 
                 return (
                   <div key={path} className={styles.swatchCard}>
-                    <button
-                      type="button"
-                      className={styles.swatchPreview}
-                      style={{background: hex, color: textColor}}
-                      onClick={() => copy(hex)}
-                      title={`点击复制 ${hex}`}>
-                      <span>{hex}</span>
-                      <span style={{opacity: 0.85}}>vs #fff {ratioWhite}:1</span>
-                    </button>
+                    <div className={!isHex ? styles.swatchChecker : undefined}>
+                      <button
+                        type="button"
+                        className={styles.swatchPreview}
+                        style={{background: val, color: textColor}}
+                        onClick={() => copy(val)}
+                        title={`点击复制 ${val}`}>
+                        <span className={!isHex ? styles.alphaChip : undefined}>
+                          {val}
+                        </span>
+                        {ratioWhite ? (
+                          <span style={{opacity: 0.85}}>vs #fff {ratioWhite}:1</span>
+                        ) : (
+                          <span className={styles.alphaChip}>alpha</span>
+                        )}
+                      </button>
+                    </div>
                     <div className={styles.swatchBody}>
                       <div className={styles.swatchRow}>
                         <button
@@ -375,12 +140,7 @@ export function ColorPaletteSection() {
                           onClick={() => copy(path)}>
                           {path}
                         </button>
-                        <button
-                          type="button"
-                          className={styles.copyChip}
-                          onClick={() => copy(`var(${cssVar})`)}>
-                          复制 var
-                        </button>
+                        <CopyVarButton path={path} copy={copy} />
                       </div>
                       {NOTES[path] && (
                         <div className={styles.tokenMeta}>{NOTES[path]}</div>
@@ -483,6 +243,7 @@ export function SpaceScaleSection() {
               <div className={styles.spaceBarWrap}>
                 <div className={styles.spaceBar} style={{width: `${px}px`}} />
               </div>
+              <CopyVarButton path={path} copy={copy} />
             </div>
           );
         })}
@@ -508,6 +269,7 @@ export function RadiusGridSection() {
               <div className={styles.tokenMeta}>
                 <code>{obj.$value}</code> · {NOTES[path]}
               </div>
+              <CopyVarButton path={path} copy={copy} />
             </div>
           );
         })}
@@ -519,6 +281,7 @@ export function RadiusGridSection() {
 
 export function LayoutWidthSection() {
   const {copied, copy} = useCopyToast();
+  const path = 'dimension.layout.1';
   const val = primitiveTokens.dimension.layout['1'].$value;
   return (
     <>
@@ -527,12 +290,15 @@ export function LayoutWidthSection() {
           <button
             type="button"
             className={styles.tokenBtn}
-            onClick={() => copy('dimension.layout.1')}>
-            dimension.layout.1
+            onClick={() => copy(path)}>
+            {path}
           </button>
-          <span className={styles.tokenMeta}>
-            <code>{val}</code> · {NOTES['dimension.layout.1']}
-          </span>
+          <div className={styles.chipGroup}>
+            <span className={styles.tokenMeta}>
+              <code>{val}</code> · {NOTES[path]}
+            </span>
+            <CopyVarButton path={path} copy={copy} />
+          </div>
         </div>
         <div className={styles.layoutTrack}>
           <div className={styles.layoutFill}>max-width: {val}</div>
@@ -543,7 +309,40 @@ export function LayoutWidthSection() {
   );
 }
 
+export function GutterSection() {
+  const {copied, copy} = useCopyToast();
+  const path = 'dimension.gutter.1';
+  const val = primitiveTokens.dimension.gutter['1'].$value;
+  return (
+    <>
+      <div className={styles.layoutCard}>
+        <div className={styles.swatchRow}>
+          <button
+            type="button"
+            className={styles.tokenBtn}
+            onClick={() => copy(path)}>
+            {path}
+          </button>
+          <div className={styles.chipGroup}>
+            <span className={styles.tokenMeta}>
+              <code>{val}</code> · {NOTES[path]}
+            </span>
+            <CopyVarButton path={path} copy={copy} />
+          </div>
+        </div>
+        <div className={styles.gutterTrack}>
+          <div className={styles.gutterEdge}>24px–48px</div>
+          <div className={styles.gutterContent}>Page Content Area</div>
+          <div className={styles.gutterEdge}>24px–48px</div>
+        </div>
+      </div>
+      {copied && <div className={styles.toast}>已复制: {copied}</div>}
+    </>
+  );
+}
+
 export function TypographyPlayground() {
+  const [familyKey, setFamilyKey] = useState('sans');
   const [size, setSize] = useState(primitiveTokens.font.size['5'].$value);
   const [weight, setWeight] = useState(String(primitiveTokens.font.weight['2'].$value));
   const [lineHeight, setLineHeight] = useState(
@@ -553,9 +352,31 @@ export function TypographyPlayground() {
     primitiveTokens.font.letterSpacing['3'].$value,
   );
 
+  const familyCss = formatTokenCssValue(
+    primitiveTokens.font.family[familyKey].$value,
+    'fontFamily',
+  );
+
   return (
     <div className={styles.playgroundCard}>
+      <div className={styles.playgroundHeader}>
+        <span className={styles.playgroundTitle}>Live Type Tester</span>
+        <span className={styles.themeBadge}>Light Theme</span>
+      </div>
       <div className={styles.playgroundControls}>
+        <label className={styles.controlLabel}>
+          font.family
+          <select
+            className={styles.controlSelect}
+            value={familyKey}
+            onChange={(e) => setFamilyKey(e.target.value)}>
+            {Object.entries(primitiveTokens.font.family).map(([k, v]) => (
+              <option key={k} value={k}>
+                font.family.{k} ({v.$value[0]})
+              </option>
+            ))}
+          </select>
+        </label>
         <label className={styles.controlLabel}>
           font.size
           <select
@@ -613,6 +434,7 @@ export function TypographyPlayground() {
       <div
         className={styles.playgroundStage}
         style={{
+          fontFamily: familyCss,
           fontSize: size,
           fontWeight: Number(weight),
           lineHeight: Number(lineHeight),
@@ -623,10 +445,69 @@ export function TypographyPlayground() {
         设计系统让克制的排版与色彩成为可复用的工程契约 — Design tokens bridge craft and code.
       </div>
       <div className={styles.playgroundHint}>
-        当前组合：<code>{size}</code> / <code>{weight}</code> / line-height{' '}
-        <code>{lineHeight}</code> / letter-spacing <code>{letterSpacing}</code>（可直接编辑米白画布中的文字）
+        当前组合：<code>font.family.{familyKey}</code> / <code>{size}</code> /{' '}
+        <code>{weight}</code> / line-height <code>{lineHeight}</code> / letter-spacing{' '}
+        <code>{letterSpacing}</code>（可直接编辑米白画布中的文字）
       </div>
     </div>
+  );
+}
+
+export function FontFamilySection() {
+  const {copied, copy} = useCopyToast();
+
+  return (
+    <>
+      <div className={styles.twoCol}>
+        {Object.entries(primitiveTokens.font.family).map(([key, obj]) => {
+          const path = `font.family.${key}`;
+          const stackStr = formatTokenCssValue(obj.$value, 'fontFamily');
+          const families = Array.isArray(obj.$value) ? obj.$value : [obj.$value];
+          return (
+            <div key={path} className={styles.familyCard}>
+              <div className={styles.swatchRow}>
+                <button
+                  type="button"
+                  className={styles.tokenBtn}
+                  onClick={() => copy(path)}>
+                  {path}
+                </button>
+                <div className={styles.chipGroup}>
+                  <CopyVarButton path={path} copy={copy} />
+                  <button
+                    type="button"
+                    className={styles.copyChip}
+                    onClick={() => copy(stackStr)}>
+                    复制栈
+                  </button>
+                </div>
+              </div>
+              <div className={styles.tokenMeta} style={{marginTop: '4px'}}>
+                {NOTES[path]}
+              </div>
+              <div
+                className={styles.familySpecimen}
+                style={{fontFamily: stackStr}}>
+                Aa 永 Design Systems
+              </div>
+              <div className={styles.familyPills}>
+                {families.map((fam) => (
+                  <span key={fam} className={styles.familyPill}>
+                    {fam}
+                  </span>
+                ))}
+              </div>
+              {key === 'sans' && (
+                <div className={styles.intentNote}>
+                  设计意图：刻意采用英文无衬线（Inter）+ 中文衬线（Noto Serif SC）混排，兼顾界面数字清晰度与中文长文的刊物阅读气质。
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+      {copied && <div className={styles.toast}>已复制: {copied}</div>}
+    </>
   );
 }
 
@@ -654,6 +535,48 @@ export function FontScaleSection() {
                 }}>
                 {NOTES[path]} · Editorial Type Scale ({obj.$value})
               </div>
+              <CopyVarButton path={path} copy={copy} />
+            </div>
+          );
+        })}
+      </div>
+      {copied && <div className={styles.toast}>已复制: {copied}</div>}
+    </>
+  );
+}
+
+export function FluidFontScaleSection() {
+  const {copied, copy} = useCopyToast();
+  return (
+    <>
+      <div className={styles.listCard}>
+        {Object.entries(primitiveTokens.font.sizeFluid).map(([step, obj]) => {
+          const path = `font.sizeFluid.${step}`;
+          return (
+            <div key={path} className={styles.fluidRow}>
+              <div className={styles.fluidMeta}>
+                <button
+                  type="button"
+                  className={styles.tokenBtn}
+                  onClick={() => copy(path)}>
+                  {path}
+                </button>
+                <div className={styles.chipGroup}>
+                  <span className={styles.tokenMeta}>
+                    <code>{obj.$value}</code> · {NOTES[path]}
+                  </span>
+                  <CopyVarButton path={path} copy={copy} />
+                </div>
+              </div>
+              <div
+                className={styles.fluidSample}
+                style={{
+                  fontSize: obj.$value,
+                  lineHeight: 1.2,
+                  letterSpacing: step >= '4' ? '-0.02em' : '-0.005em',
+                }}>
+                Editorial Scale {step} · 流体标题样本
+              </div>
             </div>
           );
         })}
@@ -676,12 +599,15 @@ export function FontWeightAndLeadingSection() {
               return (
                 <div key={path} className={styles.listRow}>
                   <div style={{flex: 1}}>
-                    <button
-                      type="button"
-                      className={styles.tokenBtn}
-                      onClick={() => copy(path)}>
-                      {path}
-                    </button>
+                    <div className={styles.chipGroup}>
+                      <button
+                        type="button"
+                        className={styles.tokenBtn}
+                        onClick={() => copy(path)}>
+                        {path}
+                      </button>
+                      <CopyVarButton path={path} copy={copy} />
+                    </div>
                     <div className={styles.tokenMeta}>
                       <code>{obj.$value}</code> · {NOTES[path]}
                     </div>
@@ -701,13 +627,16 @@ export function FontWeightAndLeadingSection() {
               const path = `font.lineHeight.${step}`;
               return (
                 <div key={path} className={styles.listRow}>
-                  <div style={{width: '140px', flexShrink: 0}}>
-                    <button
-                      type="button"
-                      className={styles.tokenBtn}
-                      onClick={() => copy(path)}>
-                      {path}
-                    </button>
+                  <div style={{width: '175px', flexShrink: 0}}>
+                    <div className={styles.chipGroup}>
+                      <button
+                        type="button"
+                        className={styles.tokenBtn}
+                        onClick={() => copy(path)}>
+                        {path}
+                      </button>
+                      <CopyVarButton path={path} copy={copy} />
+                    </div>
                     <div className={styles.tokenMeta}>
                       <code>{obj.$value}</code> · {NOTES[path]}
                     </div>
@@ -752,9 +681,205 @@ export function LetterSpacingSection() {
                 }}>
                 DESIGN SYSTEM · {NOTES[path]}
               </div>
+              <CopyVarButton path={path} copy={copy} />
             </div>
           );
         })}
+      </div>
+      {copied && <div className={styles.toast}>已复制: {copied}</div>}
+    </>
+  );
+}
+
+export function MotionDurationSection() {
+  const [activeKey, setActiveKey] = useState(null);
+  const [playAll, setPlayAll] = useState(false);
+  const {copied, copy} = useCopyToast();
+  const easingArr = primitiveTokens.motion.easing.standard.$value;
+  const easingCss = `cubic-bezier(${easingArr.join(', ')})`;
+
+  const triggerSingle = (key) => {
+    setActiveKey(null);
+    setTimeout(() => setActiveKey(key), 20);
+  };
+
+  const triggerAll = () => {
+    setPlayAll(false);
+    setTimeout(() => setPlayAll(true), 20);
+  };
+
+  return (
+    <>
+      <div className={styles.motionToolbar}>
+        <button type="button" className={styles.btnOutline} onClick={triggerAll}>
+          全部演示 ({Object.keys(primitiveTokens.motion.duration).length} 档)
+        </button>
+        <span className={styles.tokenMeta}>
+          曲线：<code>{easingCss}</code>
+        </span>
+      </div>
+      <div className={styles.listCard}>
+        {Object.entries(primitiveTokens.motion.duration).map(([ms, obj]) => {
+          const path = `motion.duration.${ms}`;
+          const running = playAll || activeKey === ms;
+          return (
+            <div
+              key={path}
+              className={styles.motionRow}
+              onClick={() => triggerSingle(ms)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') triggerSingle(ms);
+              }}>
+              <div className={styles.motionMeta}>
+                <div className={styles.chipGroup}>
+                  <button
+                    type="button"
+                    className={styles.tokenBtn}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      copy(path);
+                    }}>
+                    {path}
+                  </button>
+                  <CopyVarButton path={path} copy={copy} />
+                </div>
+                <span className={styles.tokenMeta}>
+                  <code>{obj.$value}</code> · {NOTES[path]}
+                </span>
+              </div>
+              <div className={styles.motionTrack}>
+                <div
+                  className={styles.motionDot}
+                  style={{
+                    transform: running ? 'translateX(calc(100% - 14px))' : 'translateX(0)',
+                    width: '100%',
+                    transition: running
+                      ? `transform ${obj.$value} ${easingCss}`
+                      : 'none',
+                  }}>
+                  <span className={styles.motionKnob} />
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      {copied && <div className={styles.toast}>已复制: {copied}</div>}
+    </>
+  );
+}
+
+export function MotionEasingSection() {
+  const [moved, setMoved] = useState(false);
+  const {copied, copy} = useCopyToast();
+  const path = 'motion.easing.standard';
+  const arr = primitiveTokens.motion.easing.standard.$value;
+  const [x1, y1, x2, y2] = arr;
+  const cssCurve = `cubic-bezier(${arr.join(', ')})`;
+
+  const sx = (v) => 16 + v * 88;
+  const sy = (v) => 104 - v * 88;
+
+  return (
+    <>
+      <div className={styles.easingCard}>
+        <svg
+          width="120"
+          height="120"
+          viewBox="0 0 120 120"
+          className={styles.easingSvg}
+          aria-label={`cubic-bezier(${arr.join(', ')}) curve`}>
+          <rect
+            x="16"
+            y="16"
+            width="88"
+            height="88"
+            fill="none"
+            stroke="currentColor"
+            strokeOpacity="0.14"
+            strokeWidth="1"
+          />
+          <line
+            x1={sx(0)}
+            y1={sy(0)}
+            x2={sx(1)}
+            y2={sy(1)}
+            stroke="currentColor"
+            strokeOpacity="0.16"
+            strokeDasharray="3 3"
+          />
+          <line
+            x1={sx(0)}
+            y1={sy(0)}
+            x2={sx(x1)}
+            y2={sy(y1)}
+            stroke="var(--ui-accent)"
+            strokeOpacity="0.55"
+            strokeWidth="1"
+          />
+          <line
+            x1={sx(1)}
+            y1={sy(1)}
+            x2={sx(x2)}
+            y2={sy(y2)}
+            stroke="var(--ui-accent)"
+            strokeOpacity="0.55"
+            strokeWidth="1"
+          />
+          <path
+            d={`M ${sx(0)} ${sy(0)} C ${sx(x1)} ${sy(y1)}, ${sx(x2)} ${sy(y2)}, ${sx(1)} ${sy(1)}`}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+          <circle cx={sx(x1)} cy={sy(y1)} r="3.5" fill="var(--ui-accent)" />
+          <circle cx={sx(x2)} cy={sy(y2)} r="3.5" fill="var(--ui-accent)" />
+        </svg>
+
+        <div className={styles.easingBody}>
+          <div className={styles.swatchRow}>
+            <button
+              type="button"
+              className={styles.tokenBtn}
+              onClick={() => copy(path)}>
+              {path}
+            </button>
+            <div className={styles.chipGroup}>
+              <CopyVarButton path={path} copy={copy} />
+              <button
+                type="button"
+                className={styles.copyChip}
+                onClick={() => copy(cssCurve)}>
+                复制 CSS
+              </button>
+            </div>
+          </div>
+          <div className={styles.tokenMeta}>
+            DTCG 值：<code>[{arr.join(', ')}]</code> · CSS：<code>{cssCurve}</code>
+          </div>
+          <div className={styles.tokenMeta}>{NOTES[path]}</div>
+          <div className={styles.easingDemoRow}>
+            <button
+              type="button"
+              className={styles.btnOutline}
+              onClick={() => setMoved((m) => !m)}>
+              测试缓动往返 (600ms)
+            </button>
+            <div className={styles.motionTrack} style={{flex: 1}}>
+              <div
+                style={{
+                  transform: moved ? 'translateX(calc(100% - 14px))' : 'translateX(0)',
+                  width: '100%',
+                  transition: `transform 600ms ${cssCurve}`,
+                }}>
+                <span className={styles.motionKnob} />
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
       {copied && <div className={styles.toast}>已复制: {copied}</div>}
     </>

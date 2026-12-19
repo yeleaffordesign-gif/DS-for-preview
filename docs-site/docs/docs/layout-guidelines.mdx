@@ -1,0 +1,66 @@
+---
+id: layout-guidelines
+title: Layout Guidelines
+sidebar_position: 2
+---
+
+# Layout Guidelines
+
+> 面向产品消费方的页面骨架规范、间距组合原则、无框架 `data-*` 状态契约与常见布局 Anti-Patterns。
+
+## 1. 页面容器与流体留白
+
+全站正文内容统一收敛在固定最大宽容器内，左右留白随视口流体伸缩，避免超宽屏文字行长失控与小屏贴边拥挤：
+
+| 维度 | Token | 值 | 适用场景 |
+| :--- | :--- | :--- | :--- |
+| 正文最大宽 | `dimension.layout.1` | `880px` | 文章正文、文档阅读、表单与详情页主容器 |
+| 左右流体留白 | `dimension.gutter.1` | `clamp(24px, 5vw, 48px)` | 页面两侧安全边距，小屏保持 `24px`，大屏扩展至 `48px` |
+| 断点参考 | *(媒体查询常量)* | `640 / 720 / 1100 px` | 窄屏移动 / 平板与双栏切换 / 宽屏三栏布局 |
+
+```css
+.ds-page {
+  width: 100%;
+  max-width: var(--ds-dimension-layout-1);
+  padding-inline: var(--ds-dimension-gutter-1);
+  margin-inline: auto;
+}
+```
+
+## 2. 间距节奏与组件组合原则（4px / 8px 基线）
+
+- **遵循 4px 微调 + 8px 主节奏**：
+  - 组件内部紧凑元素（标签内边距、图标与文字间距）：`dimension.space.1`（`4px`）– `dimension.space.2`（`8px`）
+  - 常规卡片内边距与表单行距：`dimension.space.4`（`16px`）– `dimension.space.5`（`24px`）
+  - 区块之间的大节奏呼吸感：`dimension.space.6`（`32px`）– `dimension.space.8`（`64px`）
+- **外边距解耦原则（No Outer Margin on Components）**：
+  - 基础组件自身**只定义内边距 `padding` 与内部 `gap`**，不写死外部 `margin`。
+  - 组件与组件之间的距离完全由父级布局容器的 `gap` 控制，确保同一个组件放进卡片、弹窗或侧栏时不会互相顶破布局。
+
+## 3. 无框架静态 HTML 状态契约（`data-*` + Vanilla JS）
+
+当产品为静态 HTML 或非 React 技术栈时，通过 **`data-*` 属性表达组件状态**，使 CSS 样式规则与 React 组件保持 100% 一致，JS 只负责切换属性值而不直接操作内联样式：
+
+```html
+<!-- 用语义属性表达布局尺寸与交互状态 -->
+<section class="ds-panel" data-padding="lg" data-state="open">
+  ...
+</section>
+```
+
+```css
+.ds-panel[data-padding="sm"] { padding: var(--ds-dimension-space-4); }
+.ds-panel[data-padding="lg"] { padding: var(--ds-dimension-space-5); }
+.ds-panel[data-state="closed"] { display: none; }
+```
+
+## 4. 消费方常见 Layout Anti-Patterns
+
+| 反例（❌ 禁止） | 正确做法（✅ 遵循） | 原因 |
+| :--- | :--- | :--- |
+| 在基础组件内部写死 `margin-bottom: 24px` | 组件不带外边距，由父容器用 `display: flex/grid` + `gap: var(--ds-dimension-space-5)` 控制 | 外边距写死会破坏组件在不同容器里的复用与对齐 |
+| 绕过容器令牌手写 `max-width: 920px; padding: 0 30px;` | 统一使用 `var(--ds-dimension-layout-1)` 与 `var(--ds-dimension-gutter-1)` | magic-number 会导致跨页面对齐线错位 |
+| 三层以上「白框套白框」卡片嵌套 | 最多两层表面对比（`#fafaf7` 画布 → `#ffffff` 卡片），内部用细分割线与留白分层 | 过度嵌套边框会制造视觉噪音、压缩有效信息面积 |
+| 用零散 `padding` 凑像素对齐（如 `13px`、`22px`） | 严格落回 `dimension.space.1–9` 阶梯 | 破坏 4px/8px 视觉韵律并增加维护熵 |
+| 在 `< 640px` 窄屏强行维持 4 列等分控件 | 桌面端 2×2 / 4 列，窄屏退化为 1–2 列或横向滚动条 | 防止下拉框、标签文字截断与横向溢出 |
+| 在 Vanilla JS 里用 `el.style.display = ...` 硬写样式 | 通过 `el.dataset.state = 'open'` 切换 `data-*` 状态属性，把表现交给 CSS | 保持 React 与静态 HTML 消费同一套样式状态机 |

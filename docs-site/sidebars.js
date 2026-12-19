@@ -1,11 +1,25 @@
 /** @type {import('@docusaurus/plugin-content-docs').SidebarsConfig} */
 const sidebars = {
-  componentsSidebar: [
+  tokensSidebar: [
     {
       type: 'category',
-      label: 'Primitive Tokens',
+      label: 'Primitive',
       collapsed: false,
-      items: ['color', 'dimension', 'typography', 'raw-json'],
+      items: [
+        'tokens/color',
+        'tokens/dimension',
+        'tokens/typography',
+        'tokens/motion',
+        'tokens/raw-json',
+      ],
+    },
+  ],
+  docsSidebar: [
+    {
+      type: 'category',
+      label: 'Documentation',
+      collapsed: false,
+      items: ['docs/guide', 'docs/layout-guidelines', 'docs/ai-guide'],
     },
   ],
 };

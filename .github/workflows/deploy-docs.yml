@@ -36,6 +36,10 @@ jobs:
         working-directory: docs-site
         run: npm ci
 
+      - name: Validate DTCG tokens
+        working-directory: docs-site
+        run: npm run check:tokens
+
       - name: Build Docusaurus site
         working-directory: docs-site
         env:

@@ -5,15 +5,21 @@ sidebar_position: 3
 ---
 
 import {
+  FontFamilySection,
   TypographyPlayground,
   FontScaleSection,
+  FluidFontScaleSection,
   FontWeightAndLeadingSection,
   LetterSpacingSection,
 } from '@site/src/components/TokenPreview';
 
 # Typography
 
-包含 `size`、`weight`、`lineHeight` 与 `letterSpacing` 四组原子值。
+包含 `family`、`size`、`sizeFluid`、`weight`、`lineHeight` 与 `letterSpacing` 六组原子值。静态字号与流体 `clamp()` 字号分离存组，既保持对 Figma Variables 的兼容，又完整保留编辑刊物式大标题缩放能力。
+
+## Font Family
+
+<FontFamilySection />
 
 ## Playground
 
@@ -22,6 +28,10 @@ import {
 ## Font Size
 
 <FontScaleSection />
+
+## Fluid Size
+
+<FluidFontScaleSection />
 
 <FontWeightAndLeadingSection />
 

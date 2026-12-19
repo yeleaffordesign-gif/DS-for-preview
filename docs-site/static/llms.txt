@@ -2,22 +2,23 @@
 
 > Repository: https://github.com/yeleaffordesign-gif/DS-for-preview
 > Format: W3C Design Tokens Community Group (DTCG) JSON
-> Aesthetic: Restrained editorial publication aesthetic (#fafaf7 paper canvas, #2d5a3d accent green, warm gray ink hierarchy, 15px body base).
+> Philosophy: Long-term, cross-platform, name-is-contract, human + AI readable design tokens.
+> Aesthetic: Restrained editorial publication aesthetic (#fafaf7 paper canvas, #2d5a3d accent green, warm gray ink hierarchy, Fraunces/Inter typography).
 
 ## Repository Layout
 - `design-system/` — Standalone, dependency-free design system root (never imports product or docs-site code).
-  - `design-system/tokens/primitive/primitive.json` — Active source of truth (42 primitive tokens).
+  - `design-system/tokens/primitive/primitive.json` — Active source of truth (62 primitive tokens across color, dimension, font, motion).
   - `design-system/tokens/semantic/semantic.json` — Empty DTCG skeleton (next stage; aliases only).
   - `design-system/tokens/component/` — Reserved for component-level tokens.
-  - `design-system/build/` — Reserved for Style Dictionary generated artifacts (read-only once enabled).
+  - `design-system/build/` — Reserved for Style Dictionary multi-platform outputs (`css/`, `js/` with `tokens.d.ts` & `vanilla.mjs`, `json/`, `components/`; read-only once enabled).
   - `design-system/components/` — Reserved for UI components.
-  - `design-system/README.md` — Governance, 3-tier source-of-truth boundary, naming contract, SemVer policy.
-- `docs-site/` — Docusaurus v3 documentation & interactive preview site reading directly from `design-system/`.
+  - `design-system/README.md` — Governance, 3-tier source-of-truth boundary, 4-architecture adoption patterns (React, Static HTML + `data-*`/vanilla JS, Tokens-only, JSON/AI), naming contract, SemVer policy, and MIT License.
+- `docs-site/` — Docusaurus v3 documentation & interactive preview site (`Overview · Tokens · Docs`, where `Docs` includes `Guide`, `Layout Guidelines`, and `AI Guide`).
 
 ## Current Maturity Status
-- Primitive Tokens: READY (42 tokens in `design-system/tokens/primitive/primitive.json`)
+- Primitive Tokens: READY (62 tokens in `design-system/tokens/primitive/primitive.json`)
 - Semantic Tokens: PENDING (`design-system/tokens/semantic/semantic.json` is an empty skeleton)
-- Build CSS (`design-system/build/tokens.css`): PENDING (Style Dictionary not wired yet)
+- Build CSS (`design-system/build/css/index.css`): PENDING (Style Dictionary not wired yet)
 - Components (`design-system/components/`): PLANNED
 
 ## Strict Rules for AI Agents
@@ -31,16 +32,26 @@
    - `#5a5a55` (`color.gray.400`) on `#fafaf7` (`color.gray.200`): 6.62:1 (AA) — secondary body/captions.
    - `#8e8e87` (`color.gray.300`) on `#fafaf7` (`color.gray.200`): 3.17:1 (AA Large only) — muted metadata only, never body text.
    - `#2d5a3d` (`color.green.100`) on `#fafaf7` (`color.gray.200`): 7.64:1 (AAA) — brand accent/links.
+   - Motion durations automatically reduce to `0.01ms` under `@media (prefers-reduced-motion: reduce)`.
 
-## Complete Primitive Token Inventory (42 tokens)
+## Complete Primitive Token Inventory (62 tokens)
 
-### Color (6)
+### Color — Solid (6)
 - `color.gray.100` = `#ffffff` ($type: color)
 - `color.gray.200` = `#fafaf7` ($type: color)
 - `color.gray.300` = `#8e8e87` ($type: color)
 - `color.gray.400` = `#5a5a55` ($type: color)
 - `color.gray.500` = `#1a1a1a` ($type: color)
 - `color.green.100` = `#2d5a3d` ($type: color)
+
+### Color — Alpha (7)
+- `color.grayAlpha.100` = `rgba(26, 26, 26, 0.02)` ($type: color)
+- `color.grayAlpha.200` = `rgba(26, 26, 26, 0.04)` ($type: color)
+- `color.grayAlpha.300` = `rgba(26, 26, 26, 0.08)` ($type: color)
+- `color.grayAlpha.400` = `rgba(26, 26, 26, 0.16)` ($type: color)
+- `color.greenAlpha.100` = `rgba(33, 92, 51, 0.08)` ($type: color)
+- `color.greenAlpha.200` = `rgba(33, 92, 51, 0.25)` ($type: color)
+- `color.greenAlpha.300` = `rgba(33, 92, 51, 0.5)` ($type: color)
 
 ### Dimension — Space (9)
 - `dimension.space.1` = `4px`
@@ -60,10 +71,15 @@
 - `dimension.radius.4` = `18px`
 - `dimension.radius.5` = `100px`
 
-### Dimension — Layout (1)
+### Dimension — Layout & Gutter (2)
 - `dimension.layout.1` = `880px`
+- `dimension.gutter.1` = `clamp(24px, 5vw, 48px)`
 
-### Font — Size (7)
+### Font — Family (2)
+- `font.family.serif` = `["Fraunces", "Noto Serif SC", "Georgia", "serif"]` ($type: fontFamily)
+- `font.family.sans` = `["Inter", "Noto Serif SC", "-apple-system", "sans-serif"]` ($type: fontFamily)
+
+### Font — Static Size (7)
 - `font.size.1` = `11px` (eyebrow / small badge only)
 - `font.size.2` = `12px` (helper text)
 - `font.size.3` = `13px` (metadata / footer)
@@ -71,6 +87,13 @@
 - `font.size.5` = `15px` (base body)
 - `font.size.6` = `17px` (large body)
 - `font.size.7` = `20px` (h4 heading)
+
+### Font — Fluid Size (5)
+- `font.sizeFluid.1` = `clamp(17px, 1.4vw, 21px)` (lead)
+- `font.sizeFluid.2` = `clamp(20px, 2.4vw, 24px)` (h3)
+- `font.sizeFluid.3` = `clamp(28px, 3.5vw, 40px)` (h2)
+- `font.sizeFluid.4` = `clamp(34px, 5.5vw, 56px)` (h1)
+- `font.sizeFluid.5` = `clamp(44px, 7.5vw, 84px)` (display)
 
 ### Font — Weight (3)
 - `font.weight.1` = `300`
@@ -91,3 +114,12 @@
 - `font.letterSpacing.4` = `0.04em`
 - `font.letterSpacing.5` = `0.08em`
 - `font.letterSpacing.6` = `0.12em`
+
+### Motion — Duration (4)
+- `motion.duration.150` = `150ms` ($type: duration)
+- `motion.duration.250` = `250ms` ($type: duration)
+- `motion.duration.300` = `300ms` ($type: duration)
+- `motion.duration.800` = `800ms` ($type: duration)
+
+### Motion — Easing (1)
+- `motion.easing.standard` = `[0.25, 0.1, 0.25, 1]` ($type: cubicBezier)

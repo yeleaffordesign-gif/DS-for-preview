@@ -14,19 +14,19 @@ DS-for-preview/
 ├── design-system/                  # 设计系统本体（独立可拆分）
 │   ├── tokens/
 │   │   ├── primitive/
-│   │   │   └── primitive.json      # 42 个已审定原子字面值（DTCG JSON）
+│   │   │   └── primitive.json      # 62 个原子字面值（Color / Dimension / Font / Motion）
 │   │   ├── semantic/
 │   │   │   └── semantic.json       # 语义别名层骨架（待映射）
 │   │   └── component/
 │   ├── build/                      # Style Dictionary 编译产物（待接入，只读）
 │   ├── components/                 # 组件库（规划中）
 │   └── README.md                   # 设计系统契约与治理规范
-├── docs-site/                      # Docusaurus v3 可视化文档与预览站
-│   ├── docs/                       # Overview / README / Color / Dimension / Typography / AI Guide / Raw JSON
-│   ├── src/components/             # 实时读取 primitive.json 的交互预览组件
+├── docs-site/                      # Docusaurus v3 可视化文档与预览站（Overview · Tokens · Docs）
+│   ├── docs/                       # Tokens（Color/Dimension/Typography/Motion/Raw JSON）+ Docs（Guide/Layout Guidelines/AI Guide）
+│   ├── src/components/             # 实时读取 primitive.json 的交互预览组件与 ⌘K 搜索
 │   └── static/llms.txt             # 给 AI Agent 读取的机器摘要
 └── .github/workflows/
-    └── deploy-docs.yml             # 自动构建并发布 docs-site 到 GitHub Pages
+    └── deploy-docs.yml             # 自动校验 DTCG tokens、构建并发布 docs-site 到 GitHub Pages
 ```
 
 ## 当前建设进度
@@ -34,10 +34,10 @@ DS-for-preview/
 | 阶段 | 状态 | 内容 |
 | :--- | :--- | :--- |
 | 1. 骨架与规范 | ✅ 已完成 | `design-system/` 目录、真源边界、SemVer 变更策略 |
-| 2. Primitive Tokens | ✅ 已完成 | 42 个原子字面值（`color` 6 · `dimension` 15 · `font` 21） |
-| 3. 文档与 AI 预览站 | ✅ 已完成 | Docusaurus v3 预览站、Editorial 实战标本、AI Onboarding 与 `llms.txt` |
+| 2. Primitive Tokens | ✅ 已完成 | 62 个原子字面值（`color` 13 · `dimension` 16 · `font` 28 · `motion` 5） |
+| 3. 文档与 AI 预览站 | ✅ 已完成 | Docusaurus v3 预览站、Editorial 实战标本、Layout Guidelines、AI Guide 与 `llms.txt` |
 | 4. Semantic Tokens | 🚧 下一步 | 补齐 `semantic.json` 别名映射 |
-| 5. Style Dictionary 编译 | 🚧 规划中 | 生成 `design-system/build/tokens.css` 并让预览站 Dogfooding |
+| 5. Style Dictionary 编译 | 🚧 规划中 | 生成 `design-system/build/css/index.css`（及 `js/`、`json/` 多端产物）并让预览站直接消费 |
 | 6. 基础组件库 | ⏳ 规划中 | 在 `design-system/components/` 按组件目录落地 |
 
 ## 本地运行预览站
@@ -45,6 +45,7 @@ DS-for-preview/
 ```bash
 cd docs-site
 npm install
+npm run check:tokens   # 校验 DTCG schema 并同步 CSS 变量
 npm start
 ```
 
