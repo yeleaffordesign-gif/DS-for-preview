@@ -57,7 +57,12 @@ const config = {
             type: 'docSidebar',
             sidebarId: 'dsSidebar',
             position: 'left',
-            label: 'Tokens',
+            label: 'Overview',
+          },
+          {
+            to: '/readme',
+            label: 'README',
+            position: 'left',
           },
           {
             to: '/tokens/color',
@@ -93,6 +98,7 @@ const config = {
             title: 'Primitive Tokens',
             items: [
               {label: 'Overview', to: '/'},
+              {label: 'README 使用说明', to: '/readme'},
               {label: 'Color', to: '/tokens/color'},
               {label: 'Dimension', to: '/tokens/dimension'},
               {label: 'Typography', to: '/tokens/typography'},

@@ -2,6 +2,7 @@
 const sidebars = {
   dsSidebar: [
     'intro',
+    'readme',
     {
       type: 'category',
       label: 'Primitive Tokens',
