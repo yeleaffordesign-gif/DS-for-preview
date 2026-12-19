@@ -1,17 +1,19 @@
 ---
-title: AI Guide · 给 AI 用
+title: AI Guide
 description: 面向 AI Coding Agent 的 Design System 消费规则、Anti-Patterns 与 llms.txt
 ---
 
-# AI Onboarding · 给 AI Coding Agent 的接入指南
+# AI Guide
 
-> 本设计系统采用 **人机双读（Human + AI Readable）** 架构：面向 Cursor、Claude Code、Antigravity 等 AI Coding Agent 提供零歧义的输入契约。
+> 本设计系统采用人机双读架构，面向 Cursor、Claude Code、Antigravity 等 AI Coding Agent 提供零歧义的输入契约。
 
-:::tip 机器可读全量摘要（llms.txt）
+:::tip llms.txt
 AI 工具可直接读取静态摘要文件：[`/llms.txt`](pathname:///llms.txt)（包含仓库结构、当前阶段边界、全部 42 个 primitive tokens 与约束清单）。
 :::
 
-## 1. 给 AI 的系统提示词模板（可直接复制到 `AGENTS.md` / `.cursorrules`）
+## 1. System Prompt
+
+可直接复制到 `AGENTS.md` 或 `.cursorrules`：
 
 ```markdown
 # Design System 消费规则（DS-for-preview）
@@ -31,7 +33,7 @@ AI 工具可直接读取静态摘要文件：[`/llms.txt`](pathname:///llms.txt)
    - 所有 token 命名遵循 `name-is-contract`，未经人工确认不得擅自重命名或合并近似值。
 ```
 
-## 2. Anti-Patterns（给 AI 与人的显式反例清单）
+## 2. Anti-Patterns
 
 对大模型而言，显式的负面边界比抽象原则更能防止幻觉与样式漂移：
 

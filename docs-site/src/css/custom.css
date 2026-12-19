@@ -203,9 +203,28 @@ aside.theme-doc-sidebar-container {
   color: var(--ui-text-primary);
 }
 
+.menu__link--sublist-caret::after,
 .menu__caret::before {
-  background-size: 1.1rem 1.1rem;
-  opacity: 0.45;
+  width: 14px;
+  height: 14px;
+  min-width: 14px;
+  background: none !important;
+  background-color: var(--ui-text-muted) !important;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10l4-4 4 4'/%3E%3C/svg%3E")
+    no-repeat center / 12px 12px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10l4-4 4 4'/%3E%3C/svg%3E")
+    no-repeat center / 12px 12px;
+  opacity: 0.7;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.menu__caret {
+  padding: 4px 6px;
+}
+
+.menu__link--sublist-caret:hover::after,
+.menu__caret:hover::before {
+  opacity: 1;
 }
 
 /* ---------- Main Doc Column & Typography ---------- */
@@ -389,19 +408,27 @@ article {
   border: 0;
 }
 
-/* ---------- Code Blocks ---------- */
+/* ---------- Code Blocks (unified crisp white surface, no gray tint) ---------- */
 .theme-code-block {
+  --prism-background-color: var(--ui-surface) !important;
+  background: var(--ui-surface) !important;
   border: 1px solid var(--ui-border);
   border-radius: var(--ds-dimension-radius-3) !important;
   box-shadow: none !important;
   overflow: hidden;
 }
 
+.theme-code-block pre,
+.theme-code-block .prism-code {
+  background: var(--ui-surface) !important;
+  background-color: var(--ui-surface) !important;
+}
+
 div[class*='codeBlockTitle'] {
   font-size: var(--ds-font-size-2);
   font-family: var(--ifm-font-family-monospace);
   color: var(--ui-text-muted);
-  background: var(--ui-surface-subtle);
+  background: var(--ui-surface);
   border-bottom: 1px solid var(--ui-border);
   padding: var(--ds-dimension-space-2) var(--ds-dimension-space-4);
 }

@@ -669,7 +669,7 @@ export function FontWeightAndLeadingSection() {
     <>
       <div className={styles.twoCol}>
         <div>
-          <h3>Font Weight 字重</h3>
+          <h3>Font Weight</h3>
           <div className={styles.listCard}>
             {Object.entries(primitiveTokens.font.weight).map(([step, obj]) => {
               const path = `font.weight.${step}`;
@@ -695,7 +695,7 @@ export function FontWeightAndLeadingSection() {
           </div>
         </div>
         <div>
-          <h3>Line Height 行高</h3>
+          <h3>Line Height</h3>
           <div className={styles.listCard}>
             {Object.entries(primitiveTokens.font.lineHeight).map(([step, obj]) => {
               const path = `font.lineHeight.${step}`;

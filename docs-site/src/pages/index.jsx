@@ -64,12 +64,12 @@ export default function Home() {
               Browse Components &amp; Tokens
             </Link>
             <Link className={styles.btnOutline} to="/readme">
-              Read README
+              Read Readme
             </Link>
           </div>
         </section>
 
-        {/* Tabbed Interactive Showcase (shadcn Examples Architecture) */}
+        {/* Tabbed Interactive Showcase */}
         <section aria-label="Design System Showcase">
           <div className={styles.showcaseBar}>
             <div className={styles.tabStrip} role="tablist" aria-label="Overview sections">
@@ -81,7 +81,7 @@ export default function Home() {
                   activeTab === 'editorial' ? styles.tabBtnActive : styles.tabBtn
                 }
                 onClick={() => setActiveTab('editorial')}>
-                Editorial Preview
+                设计标本
               </button>
               <button
                 type="button"
@@ -93,7 +93,7 @@ export default function Home() {
                     : styles.tabBtn
                 }
                 onClick={() => setActiveTab('architecture')}>
-                Architecture &amp; Status
+                架构与进度
               </button>
               <button
                 type="button"
@@ -103,7 +103,7 @@ export default function Home() {
                   activeTab === 'ai' ? styles.tabBtnActive : styles.tabBtn
                 }
                 onClick={() => setActiveTab('ai')}>
-                AI-Ready Contract
+                AI 契约
               </button>
             </div>
 
@@ -119,7 +119,7 @@ export default function Home() {
                 <div className={styles.panel}>
                   <div className={styles.panelHeader}>
                     <span className={styles.panelTitle}>
-                      Editorial Specimen · 真实设计气质标本
+                      Editorial Specimen
                     </span>
                     <div className={styles.segmented} role="tablist" aria-label="Specimen view">
                       <button
@@ -367,7 +367,7 @@ export default function Home() {
                 <div className={styles.panel}>
                   <div className={styles.panelHeader}>
                     <span className={styles.panelTitle}>
-                      当前阶段（Maturity Status）
+                      当前阶段
                     </span>
                     <Link className={styles.panelLink} to="/tokens/color">
                       进入 Components →
@@ -438,7 +438,7 @@ export default function Home() {
                 <div className={styles.panel}>
                   <div className={styles.panelHeader}>
                     <span className={styles.panelTitle}>
-                      System Prompt / AGENTS.md 片段
+                      System Prompt
                     </span>
                     <button
                       type="button"
@@ -453,10 +453,10 @@ export default function Home() {
                 <div className={styles.panel}>
                   <div className={styles.panelHeader}>
                     <span className={styles.panelTitle}>
-                      核心 Anti-Patterns（禁止清单）
+                      Anti-Patterns
                     </span>
                     <Link className={styles.panelLink} to="/ai-onboarding">
-                      完整 AI 指南 →
+                      完整 AI Guide →
                     </Link>
                   </div>
                   <ul className={styles.guardrailList}>

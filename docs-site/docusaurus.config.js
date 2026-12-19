@@ -51,10 +51,6 @@ const config = {
     ({
       navbar: {
         title: 'Design System',
-        logo: {
-          alt: 'Design System Logo',
-          src: 'img/logo.svg',
-        },
         items: [
           {
             to: '/',
@@ -64,7 +60,7 @@ const config = {
           },
           {
             to: '/readme',
-            label: 'README',
+            label: 'Readme',
             position: 'left',
           },
           {

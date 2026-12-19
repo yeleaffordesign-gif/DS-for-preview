@@ -167,12 +167,11 @@
   text-decoration: underline;
 }
 
-/* ---------- Bordered Showcase Frame ---------- */
+/* ---------- Showcase Container (no outer box wrapper) ---------- */
 .showcaseFrame {
-  border: 1px solid var(--ui-border);
-  border-radius: var(--ds-dimension-radius-3);
-  background: var(--ui-surface);
-  padding: var(--ds-dimension-space-5);
+  padding: 0;
+  border: 0;
+  background: transparent;
 }
 
 .bentoGrid {
@@ -197,8 +196,8 @@
 .panel {
   border: 1px solid var(--ui-border);
   border-radius: var(--ds-dimension-radius-3);
-  background: var(--ui-bg);
-  padding: var(--ds-dimension-space-4);
+  background: var(--ui-surface);
+  padding: var(--ds-dimension-space-5);
 }
 
 .panelHeader {
