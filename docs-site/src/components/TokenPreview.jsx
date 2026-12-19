@@ -85,6 +85,22 @@ function useCopyToast() {
   return {copied, copy};
 }
 
+export function HeroActions() {
+  return (
+    <div className={styles.heroActions}>
+      <Link className={styles.btnPrimary} to="/tokens/color">
+        浏览 Primitive Tokens →
+      </Link>
+      <Link className={styles.btnOutline} to="/readme">
+        README 契约
+      </Link>
+      <Link className={styles.btnOutline} to="/ai-onboarding">
+        AI 接入指南
+      </Link>
+    </div>
+  );
+}
+
 export function TokenSummaryCards() {
   const colorCount = countLeaves(primitiveTokens.color);
   const dimensionCount = countLeaves(primitiveTokens.dimension);
@@ -94,22 +110,34 @@ export function TokenSummaryCards() {
   return (
     <div className={styles.kpiGrid}>
       <Link className={styles.kpiCard} to="/tokens/color">
-        <div className={styles.kpiLabel}>Color 颜色</div>
+        <div className={styles.kpiTop}>
+          <span className={styles.kpiLabel}>Color 颜色</span>
+          <span className={styles.kpiArrow}>→</span>
+        </div>
         <div className={styles.kpiValue}>{colorCount}</div>
-        <div className={styles.kpiMeta}>gray · green</div>
+        <div className={styles.kpiMeta}>gray · green · WCAG 对比度</div>
       </Link>
       <Link className={styles.kpiCard} to="/tokens/dimension">
-        <div className={styles.kpiLabel}>Dimension 尺寸</div>
+        <div className={styles.kpiTop}>
+          <span className={styles.kpiLabel}>Dimension 尺寸</span>
+          <span className={styles.kpiArrow}>→</span>
+        </div>
         <div className={styles.kpiValue}>{dimensionCount}</div>
         <div className={styles.kpiMeta}>space · radius · layout</div>
       </Link>
       <Link className={styles.kpiCard} to="/tokens/typography">
-        <div className={styles.kpiLabel}>Typography 字体</div>
+        <div className={styles.kpiTop}>
+          <span className={styles.kpiLabel}>Typography 字体</span>
+          <span className={styles.kpiArrow}>→</span>
+        </div>
         <div className={styles.kpiValue}>{fontCount}</div>
         <div className={styles.kpiMeta}>size · weight · leading · tracking</div>
       </Link>
       <Link className={styles.kpiCard} to="/tokens/raw-json">
-        <div className={styles.kpiLabel}>已入库 Primitive 总计</div>
+        <div className={styles.kpiTop}>
+          <span className={styles.kpiLabel}>Primitive 总计</span>
+          <span className={styles.kpiArrow}>→</span>
+        </div>
         <div className={styles.kpiValue}>{totalCount}</div>
         <div className={styles.kpiMeta}>查看 primitive.json 原文</div>
       </Link>
@@ -125,142 +153,161 @@ export function EditorialSpecimen() {
 
   return (
     <div className={styles.specimenWrap}>
-      <div className={styles.specimenHeader}>
-        <div>
-          <div className={styles.specimenTitle}>Editorial Specimen · 真实设计气质标本</div>
-          <div className={styles.specimenSub}>
-            所有颜色、间距、圆角与字阶均直接读取自 <code>primitive.json</code> 真实字面值
-          </div>
+      <div className={styles.specimenBar}>
+        <div className={styles.segmented} role="tablist" aria-label="Specimen view mode">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={!xray}
+            className={!xray ? styles.segTabActive : styles.segTab}
+            onClick={() => setXray(false)}>
+            Preview
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={xray}
+            className={xray ? styles.segTabActive : styles.segTab}
+            onClick={() => setXray(true)}>
+            Token X-Ray
+          </button>
         </div>
-        <button
-          type="button"
-          className={xray ? styles.xrayBtnActive : styles.xrayBtn}
-          onClick={() => setXray((v) => !v)}>
-          {xray ? '关闭 Token 透视 (X-Ray)' : '开启 Token 透视 (X-Ray)'}
-        </button>
+        <span className={styles.specimenNote}>
+          Powered by --ds-* primitive tokens
+        </span>
       </div>
 
-      <div
-        className={styles.specimenCanvas}
-        style={{
-          background: c.gray['200'].$value,
-          padding: d.space['6'].$value,
-          borderRadius: d.radius['3'].$value,
-        }}>
-        {xray && <div className={styles.xrayTag}>canvas: color.gray.200 ({c.gray['200'].$value}) · pad: dimension.space.6 ({d.space['6'].$value})</div>}
-
-        <article
-          className={styles.specimenCard}
-          style={{
-            background: c.gray['100'].$value,
-            borderRadius: d.radius['3'].$value,
-            padding: d.space['5'].$value,
-          }}>
-          {xray && <div className={styles.xrayTag}>surface: color.gray.100 ({c.gray['100'].$value}) · radius: dimension.radius.3 ({d.radius['3'].$value})</div>}
-
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: d.space['3'].$value,
-              marginBottom: d.space['3'].$value,
-              flexWrap: 'wrap',
-            }}>
-            <span
-              style={{
-                display: 'inline-block',
-                fontSize: f.size['1'].$value,
-                fontWeight: f.weight['3'].$value,
-                letterSpacing: f.letterSpacing['6'].$value,
-                textTransform: 'uppercase',
-                color: c.gray['100'].$value,
-                background: c.green['100'].$value,
-                borderRadius: d.radius['5'].$value,
-                padding: `${d.space['1'].$value} ${d.space['3'].$value}`,
-              }}>
-              DESIGN TOKENS · ISSUE 01
-            </span>
-            <span
-              style={{
-                fontSize: f.size['3'].$value,
-                color: c.gray['300'].$value,
-              }}>
-              2026 · Editorial System
-            </span>
-          </div>
-
-          {xray && (
-            <div className={styles.xrayRow}>
-              <span className={styles.xrayTag}>badge: color.green.100 · radius.5 (100px) · font.size.1 (11px) · letterSpacing.6 (0.12em)</span>
-              <span className={styles.xrayTag}>meta: color.gray.300 · font.size.3 (13px)</span>
-            </div>
-          )}
-
-          <h3
-            style={{
-              margin: `0 0 ${d.space['2'].$value} 0`,
-              color: c.gray['500'].$value,
-              fontSize: f.size['7'].$value,
-              fontWeight: f.weight['3'].$value,
-              lineHeight: f.lineHeight['2'].$value,
-              letterSpacing: f.letterSpacing['2'].$value,
-            }}>
-            从原子字面值到人机共读的设计契约
-          </h3>
-
+      <div className={styles.specimenFrame}>
+        <div
+          className={styles.specimenCanvas}
+          style={{background: c.gray['200'].$value}}>
           {xray && (
             <div className={styles.xrayTag}>
-              title: color.gray.500 ({c.gray['500'].$value}) · font.size.7 (20px) · weight.3 (500) · lineHeight.2 (1.35)
+              canvas: color.gray.200 ({c.gray['200'].$value}) · pad: dimension.space.6 ({d.space['6'].$value})
             </div>
           )}
 
-          <p
+          <article
+            className={styles.specimenCard}
             style={{
-              margin: `0 0 ${d.space['4'].$value} 0`,
-              color: c.gray['400'].$value,
-              fontSize: f.size['5'].$value,
-              fontWeight: f.weight['2'].$value,
-              lineHeight: f.lineHeight['4'].$value,
+              background: c.gray['100'].$value,
+              borderRadius: d.radius['3'].$value,
+              padding: d.space['5'].$value,
             }}>
-            米白纸底、克制的暖灰字阶与森林绿强调色共同构成高可读性的编辑刊物体验。每个数值都源于 DTCG JSON 真源，供设计师、工程师与 AI Agent 共同消费。
-          </p>
+            {xray && (
+              <div className={styles.xrayTag}>
+                surface: color.gray.100 ({c.gray['100'].$value}) · radius: dimension.radius.3 ({d.radius['3'].$value})
+              </div>
+            )}
 
-          {xray && (
-            <div className={styles.xrayTag}>
-              body: color.gray.400 ({c.gray['400'].$value}) · font.size.5 (15px) · weight.2 (400) · lineHeight.4 (1.7)
-            </div>
-          )}
-
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: d.space['3'].$value,
-              paddingTop: d.space['3'].$value,
-              borderTop: '1px solid rgba(26, 26, 26, 0.08)',
-              flexWrap: 'wrap',
-            }}>
-            <span
+            <div
               style={{
-                fontSize: f.size['2'].$value,
-                color: c.gray['300'].$value,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: d.space['3'].$value,
+                marginBottom: d.space['3'].$value,
+                flexWrap: 'wrap',
               }}>
-              42 Primitive Tokens · W3C DTCG
-            </span>
-            <Link
-              to="/tokens/color"
+              <span
+                style={{
+                  display: 'inline-block',
+                  fontSize: f.size['1'].$value,
+                  fontWeight: f.weight['3'].$value,
+                  letterSpacing: f.letterSpacing['6'].$value,
+                  textTransform: 'uppercase',
+                  color: c.gray['100'].$value,
+                  background: c.green['100'].$value,
+                  borderRadius: d.radius['5'].$value,
+                  padding: `${d.space['1'].$value} ${d.space['3'].$value}`,
+                }}>
+                DESIGN TOKENS · ISSUE 01
+              </span>
+              <span
+                style={{
+                  fontSize: f.size['3'].$value,
+                  color: c.gray['300'].$value,
+                }}>
+                2026 · Editorial System
+              </span>
+            </div>
+
+            {xray && (
+              <div className={styles.xrayRow}>
+                <span className={styles.xrayTag}>
+                  badge: color.green.100 · radius.5 (100px) · font.size.1 (11px) · letterSpacing.6 (0.12em)
+                </span>
+                <span className={styles.xrayTag}>
+                  meta: color.gray.300 · font.size.3 (13px)
+                </span>
+              </div>
+            )}
+
+            <h3
               style={{
-                fontSize: f.size['4'].$value,
+                margin: `0 0 ${d.space['2'].$value} 0`,
+                color: c.gray['500'].$value,
+                fontSize: f.size['7'].$value,
                 fontWeight: f.weight['3'].$value,
-                color: c.green['100'].$value,
-                textDecoration: 'none',
+                lineHeight: f.lineHeight['2'].$value,
+                letterSpacing: f.letterSpacing['2'].$value,
               }}>
-              浏览色板与对比度 →
-            </Link>
-          </div>
-        </article>
+              从原子字面值到人机共读的设计契约
+            </h3>
+
+            {xray && (
+              <div className={styles.xrayTag}>
+                title: color.gray.500 ({c.gray['500'].$value}) · font.size.7 (20px) · weight.3 (500) · lineHeight.2 (1.35)
+              </div>
+            )}
+
+            <p
+              style={{
+                margin: `0 0 ${d.space['4'].$value} 0`,
+                color: c.gray['400'].$value,
+                fontSize: f.size['5'].$value,
+                fontWeight: f.weight['2'].$value,
+                lineHeight: f.lineHeight['4'].$value,
+              }}>
+              米白纸底、克制的暖灰字阶与森林绿强调色共同构成高可读性的编辑刊物体验。每个数值都源于 DTCG JSON 真源，供设计师、工程师与 AI Agent 共同消费。
+            </p>
+
+            {xray && (
+              <div className={styles.xrayTag}>
+                body: color.gray.400 ({c.gray['400'].$value}) · font.size.5 (15px) · weight.2 (400) · lineHeight.4 (1.7)
+              </div>
+            )}
+
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: d.space['3'].$value,
+                paddingTop: d.space['3'].$value,
+                borderTop: '1px solid rgba(26, 26, 26, 0.08)',
+                flexWrap: 'wrap',
+              }}>
+              <span
+                style={{
+                  fontSize: f.size['2'].$value,
+                  color: c.gray['300'].$value,
+                }}>
+                42 Primitive Tokens · W3C DTCG
+              </span>
+              <Link
+                to="/tokens/color"
+                style={{
+                  fontSize: f.size['4'].$value,
+                  fontWeight: f.weight['3'].$value,
+                  color: c.green['100'].$value,
+                  textDecoration: 'none',
+                }}>
+                浏览色板与对比度 →
+              </Link>
+            </div>
+          </article>
+        </div>
       </div>
     </div>
   );

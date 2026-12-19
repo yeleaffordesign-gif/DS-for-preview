@@ -55,10 +55,10 @@ const config = {
         },
         items: [
           {
-            type: 'docSidebar',
-            sidebarId: 'dsSidebar',
-            position: 'left',
+            to: '/',
             label: 'Overview',
+            position: 'left',
+            activeBaseRegex: '^/(DS-for-preview/?)?$',
           },
           {
             to: '/readme',
@@ -99,35 +99,11 @@ const config = {
       },
       footer: {
         style: 'light',
-        links: [
-          {
-            title: 'Primitive Tokens',
-            items: [
-              {label: 'Overview', to: '/'},
-              {label: 'README 使用说明', to: '/readme'},
-              {label: 'Color', to: '/tokens/color'},
-              {label: 'Dimension', to: '/tokens/dimension'},
-              {label: 'Typography', to: '/tokens/typography'},
-            ],
-          },
-          {
-            title: 'AI & Source of Truth',
-            items: [
-              {label: 'AI Onboarding 指南', to: '/ai-onboarding'},
-              {label: 'llms.txt 机器摘要', to: 'pathname:///llms.txt'},
-              {label: 'Raw primitive.json', to: '/tokens/raw-json'},
-              {
-                label: 'GitHub Repository',
-                href: 'https://github.com/yeleaffordesign-gif/DS-for-preview',
-              },
-            ],
-          },
-        ],
-        copyright: `Design System Preview · 实时读取 design-system/tokens/primitive/primitive.json`,
+        copyright: `Built from <code>design-system/tokens/primitive/primitive.json</code> · <a href="https://github.com/yeleaffordesign-gif/DS-for-preview" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="${process.env.DOCS_BASE_URL || '/'}llms.txt">llms.txt</a>`,
       },
       prism: {
         theme: prismThemes.github,
-        darkTheme: prismThemes.dracula,
+        darkTheme: prismThemes.vsDark,
         additionalLanguages: ['json', 'css'],
       },
     }),

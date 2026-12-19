@@ -1,21 +1,25 @@
 ---
 slug: /
 id: intro
-title: Overview 概览
+title: Introduction
 sidebar_position: 1
 ---
 
-import {TokenSummaryCards, EditorialSpecimen} from '@site/src/components/TokenPreview';
+import {HeroActions, TokenSummaryCards, EditorialSpecimen} from '@site/src/components/TokenPreview';
 
-# Design System 文档预览
+# The Foundation for our Design System
 
-> 克制、高可读性的编辑刊物式视觉与代码基础层，面向人类设计师、前端工程师与 AI Coding Agent 的人机双读设计契约中心。
+> 克制、高可读性的编辑刊物式视觉与代码基础层。以 W3C DTCG JSON 为单一交接契约，面向人类设计师、前端工程师与 AI Coding Agent。
 
-本站点位于仓库根目录的 `docs-site/`，与 `design-system/` 平级，直接读取 `design-system/tokens/primitive/primitive.json` 与 `design-system/README.md` 实时渲染。
+<HeroActions />
 
-<TokenSummaryCards />
+本预览站本身已直接消费仓库中的 `design-system/tokens/primitive/primitive.json`（构建时自动生成 `--ds-*` CSS 变量驱动全站布局、色板、字阶、圆角与间距）。
 
 <EditorialSpecimen />
+
+## Token 资产总览
+
+<TokenSummaryCards />
 
 ## 当前阶段（Maturity Status）
 

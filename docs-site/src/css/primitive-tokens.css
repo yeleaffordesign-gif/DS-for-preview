@@ -1,0 +1,46 @@
+/* Auto-generated from ../design-system/tokens/primitive/primitive.json */
+/* Do not edit manually — run `npm run sync:tokens` inside docs-site/. */
+:root {
+  --ds-color-gray-100: #ffffff;
+  --ds-color-gray-200: #fafaf7;
+  --ds-color-gray-300: #8e8e87;
+  --ds-color-gray-400: #5a5a55;
+  --ds-color-gray-500: #1a1a1a;
+  --ds-color-green-100: #2d5a3d;
+  --ds-dimension-space-1: 4px;
+  --ds-dimension-space-2: 8px;
+  --ds-dimension-space-3: 12px;
+  --ds-dimension-space-4: 16px;
+  --ds-dimension-space-5: 24px;
+  --ds-dimension-space-6: 32px;
+  --ds-dimension-space-7: 48px;
+  --ds-dimension-space-8: 64px;
+  --ds-dimension-space-9: 96px;
+  --ds-dimension-radius-1: 2px;
+  --ds-dimension-radius-2: 6px;
+  --ds-dimension-radius-3: 8px;
+  --ds-dimension-radius-4: 18px;
+  --ds-dimension-radius-5: 100px;
+  --ds-dimension-layout-1: 880px;
+  --ds-font-size-1: 11px;
+  --ds-font-size-2: 12px;
+  --ds-font-size-3: 13px;
+  --ds-font-size-4: 14px;
+  --ds-font-size-5: 15px;
+  --ds-font-size-6: 17px;
+  --ds-font-size-7: 20px;
+  --ds-font-weight-1: 300;
+  --ds-font-weight-2: 400;
+  --ds-font-weight-3: 500;
+  --ds-font-line-height-1: 1.15;
+  --ds-font-line-height-2: 1.35;
+  --ds-font-line-height-3: 1.5;
+  --ds-font-line-height-4: 1.7;
+  --ds-font-line-height-5: 1.85;
+  --ds-font-letter-spacing-1: -0.02em;
+  --ds-font-letter-spacing-2: -0.005em;
+  --ds-font-letter-spacing-3: 0;
+  --ds-font-letter-spacing-4: 0.04em;
+  --ds-font-letter-spacing-5: 0.08em;
+  --ds-font-letter-spacing-6: 0.12em;
+}
