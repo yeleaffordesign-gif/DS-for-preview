@@ -568,8 +568,10 @@ export function LetterSpacingSection() {
 export function RawPrimitiveJson() {
   const jsonText = JSON.stringify(primitiveTokens, null, 2);
   return (
-    <CodeBlock language="json" title="design-system/tokens/primitive/primitive.json">
-      {jsonText}
-    </CodeBlock>
+    <div className={styles.rawCodeFrame}>
+      <CodeBlock language="json" title="design-system/tokens/primitive/primitive.json">
+        {jsonText}
+      </CodeBlock>
+    </div>
   );
 }

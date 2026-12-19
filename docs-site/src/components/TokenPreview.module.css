@@ -413,6 +413,11 @@
   margin-bottom: 0.5rem;
 }
 
+.rawCodeFrame pre {
+  height: 420px;
+  overflow: auto;
+}
+
 @media (max-width: 640px) {
   .listRow {
     flex-wrap: wrap;
