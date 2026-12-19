@@ -1,0 +1,515 @@
+/* Full-width shadcn/ui-inspired Overview landing page driven by --ds-* tokens */
+
+.page {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--ds-dimension-space-7) var(--ds-dimension-space-5)
+    var(--ds-dimension-space-9);
+}
+
+/* ---------- Centered Hero ---------- */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 720px;
+  margin: var(--ds-dimension-space-4) auto var(--ds-dimension-space-7);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-dimension-space-2);
+  padding: var(--ds-dimension-space-1) var(--ds-dimension-space-3);
+  border-radius: var(--ds-dimension-radius-5);
+  border: 1px solid var(--ui-border);
+  background: var(--ui-surface);
+  color: var(--ui-text-secondary);
+  font-size: var(--ds-font-size-2);
+  font-weight: var(--ds-font-weight-3);
+  text-decoration: none;
+  margin-bottom: var(--ds-dimension-space-4);
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.pill:hover {
+  border-color: var(--ui-border-strong);
+  color: var(--ui-text-primary);
+  text-decoration: none;
+}
+
+.pillDot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--ds-dimension-radius-5);
+  background: var(--ui-accent);
+}
+
+.heroTitle {
+  margin: 0 0 var(--ds-dimension-space-4);
+  font-size: calc(var(--ds-font-size-7) * 2.1);
+  font-weight: var(--ds-font-weight-3);
+  line-height: var(--ds-font-line-height-1);
+  letter-spacing: var(--ds-font-letter-spacing-1);
+  color: var(--ui-text-primary);
+}
+
+.heroSub {
+  margin: 0 0 var(--ds-dimension-space-5);
+  max-width: 580px;
+  font-size: var(--ds-font-size-6);
+  font-weight: var(--ds-font-weight-2);
+  line-height: var(--ds-font-line-height-3);
+  color: var(--ui-text-secondary);
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--ds-dimension-space-2);
+}
+
+.btnPrimary,
+.btnOutline {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-dimension-space-2);
+  padding: var(--ds-dimension-space-2) var(--ds-dimension-space-4);
+  border-radius: var(--ds-dimension-radius-2);
+  font-size: var(--ds-font-size-4);
+  font-weight: var(--ds-font-weight-3);
+  line-height: var(--ds-font-line-height-2);
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btnPrimary {
+  border: 1px solid var(--ui-btn-solid-bg);
+  background: var(--ui-btn-solid-bg);
+  color: var(--ui-btn-solid-fg);
+}
+
+.btnPrimary:hover {
+  opacity: 0.88;
+  color: var(--ui-btn-solid-fg);
+  text-decoration: none;
+}
+
+.btnOutline {
+  border: 1px solid var(--ui-border-strong);
+  background: var(--ui-surface);
+  color: var(--ui-text-primary);
+}
+
+.btnOutline:hover {
+  background: var(--ui-surface-subtle);
+  color: var(--ui-text-primary);
+  text-decoration: none;
+}
+
+/* ---------- Showcase Navigation Bar (shadcn Examples Strip) ---------- */
+.showcaseBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-dimension-space-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--ds-dimension-space-4);
+}
+
+.tabStrip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-dimension-space-1);
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.tabBtn,
+.tabBtnActive {
+  border: 0;
+  padding: 6px var(--ds-dimension-space-3);
+  border-radius: var(--ds-dimension-radius-5);
+  font-size: var(--ds-font-size-4);
+  font-weight: var(--ds-font-weight-3);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.tabBtn {
+  background: transparent;
+  color: var(--ui-text-secondary);
+}
+
+.tabBtn:hover {
+  color: var(--ui-text-primary);
+}
+
+.tabBtnActive {
+  background: var(--ui-surface-hover);
+  color: var(--ui-text-primary);
+}
+
+.barMetaLink {
+  font-size: var(--ds-font-size-3);
+  color: var(--ui-text-secondary);
+  text-decoration: none;
+  font-weight: var(--ds-font-weight-3);
+}
+
+.barMetaLink:hover {
+  color: var(--ui-text-primary);
+  text-decoration: underline;
+}
+
+/* ---------- Bordered Showcase Frame ---------- */
+.showcaseFrame {
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ds-dimension-radius-3);
+  background: var(--ui-surface);
+  padding: var(--ds-dimension-space-5);
+}
+
+.bentoGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: var(--ds-dimension-space-4);
+  align-items: start;
+}
+
+.twoColGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ds-dimension-space-4);
+}
+
+.stackCol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-dimension-space-4);
+}
+
+.panel {
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ds-dimension-radius-3);
+  background: var(--ui-bg);
+  padding: var(--ds-dimension-space-4);
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-dimension-space-2);
+  margin-bottom: var(--ds-dimension-space-3);
+}
+
+.panelTitle {
+  font-size: var(--ds-font-size-4);
+  font-weight: var(--ds-font-weight-3);
+  color: var(--ui-text-primary);
+}
+
+.panelLink {
+  font-size: var(--ds-font-size-2);
+  color: var(--ui-text-muted);
+  text-decoration: none;
+}
+
+.panelLink:hover {
+  color: var(--ui-text-primary);
+  text-decoration: underline;
+}
+
+/* Segmented Preview | X-Ray inside Bento */
+.segmented {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: var(--ds-dimension-radius-2);
+  border: 1px solid var(--ui-border);
+  background: var(--ui-surface-subtle);
+  gap: 2px;
+}
+
+.segTab,
+.segTabActive {
+  border: 0;
+  padding: 3px var(--ds-dimension-space-2);
+  border-radius: calc(var(--ds-dimension-radius-2) - 2px);
+  font-size: var(--ds-font-size-2);
+  font-weight: var(--ds-font-weight-3);
+  cursor: pointer;
+}
+
+.segTab {
+  background: transparent;
+  color: var(--ui-text-secondary);
+}
+
+.segTabActive {
+  background: var(--ui-surface);
+  color: var(--ui-text-primary);
+}
+
+.specimenStage {
+  border: 1px solid rgba(26, 26, 26, 0.08);
+  border-radius: var(--ds-dimension-radius-3);
+  background: var(--ds-color-gray-200);
+  padding: var(--ds-dimension-space-5);
+}
+
+.specimenCard {
+  border: 1px solid rgba(26, 26, 26, 0.08);
+  border-radius: var(--ds-dimension-radius-3);
+  background: var(--ds-color-gray-100);
+  padding: var(--ds-dimension-space-5);
+}
+
+.xrayTag {
+  display: inline-block;
+  margin-bottom: var(--ds-dimension-space-2);
+  padding: 2px var(--ds-dimension-space-2);
+  border-radius: var(--ds-dimension-radius-1);
+  background: rgba(45, 90, 61, 0.1);
+  color: var(--ds-color-green-100);
+  border: 1px dashed rgba(45, 90, 61, 0.4);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: var(--ds-font-size-1);
+  line-height: var(--ds-font-line-height-2);
+}
+
+/* Swatch Strip inside Bento */
+.miniSwatchGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ds-dimension-space-2);
+  margin-bottom: var(--ds-dimension-space-3);
+}
+
+.miniSwatch {
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ds-dimension-radius-2);
+  overflow: hidden;
+  background: var(--ui-surface);
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease;
+}
+
+.miniSwatch:hover {
+  border-color: var(--ui-border-strong);
+}
+
+.miniSwatchColor {
+  height: var(--ds-dimension-space-6);
+  width: 100%;
+  border-bottom: 1px solid var(--ui-border);
+}
+
+.miniSwatchInfo {
+  padding: var(--ds-dimension-space-1) var(--ds-dimension-space-2);
+}
+
+.miniSwatchName {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: var(--ds-font-size-1);
+  color: var(--ui-text-primary);
+  display: block;
+}
+
+.miniSwatchHex {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: var(--ds-font-size-1);
+  color: var(--ui-text-muted);
+}
+
+.contrastPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-dimension-space-2);
+}
+
+.metricPill {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: var(--ds-font-size-1);
+  padding: 3px var(--ds-dimension-space-2);
+  border-radius: var(--ds-dimension-radius-5);
+  border: 1px solid var(--ui-border);
+  background: var(--ui-surface);
+  color: var(--ui-text-secondary);
+}
+
+/* Rhythm Card inside Bento */
+.rhythmList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-dimension-space-2);
+}
+
+.rhythmRow {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-dimension-space-3);
+  font-size: var(--ds-font-size-2);
+  font-family: var(--ifm-font-family-monospace);
+  color: var(--ui-text-secondary);
+}
+
+.rhythmLabel {
+  width: 68px;
+  flex-shrink: 0;
+  color: var(--ui-text-muted);
+}
+
+.rhythmBar {
+  height: 10px;
+  border-radius: var(--ds-dimension-radius-1);
+  background: var(--ui-text-primary);
+  opacity: 0.8;
+}
+
+/* Architecture & Status Tab */
+.layerStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-dimension-space-2);
+}
+
+.layerBox {
+  padding: var(--ds-dimension-space-3) var(--ds-dimension-space-4);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ds-dimension-radius-2);
+  background: var(--ui-surface);
+}
+
+.layerName {
+  font-size: var(--ds-font-size-4);
+  font-weight: var(--ds-font-weight-3);
+  color: var(--ui-text-primary);
+}
+
+.layerDesc {
+  font-size: var(--ds-font-size-3);
+  color: var(--ui-text-secondary);
+  margin-top: 2px;
+}
+
+.layerArrow {
+  text-align: center;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: var(--ds-font-size-1);
+  color: var(--ui-text-muted);
+}
+
+.statusList {
+  display: flex;
+  flex-direction: column;
+  divide-y: 1px solid var(--ui-border);
+}
+
+.statusRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-dimension-space-3);
+  padding: var(--ds-dimension-space-2) 0;
+  border-bottom: 1px solid var(--ui-border);
+  font-size: var(--ds-font-size-4);
+}
+
+.statusRow:last-child {
+  border-bottom: 0;
+}
+
+.statusPath {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: var(--ds-font-size-2);
+  color: var(--ui-text-muted);
+}
+
+.statusBadgeReady {
+  font-size: var(--ds-font-size-2);
+  font-family: var(--ifm-font-family-monospace);
+  padding: 2px var(--ds-dimension-space-2);
+  border-radius: var(--ds-dimension-radius-5);
+  background: var(--ui-accent-soft);
+  color: var(--ui-accent);
+  border: 1px solid var(--ui-accent-border);
+  white-space: nowrap;
+}
+
+.statusBadgePending {
+  font-size: var(--ds-font-size-2);
+  font-family: var(--ifm-font-family-monospace);
+  padding: 2px var(--ds-dimension-space-2);
+  border-radius: var(--ds-dimension-radius-5);
+  background: var(--ui-surface);
+  color: var(--ui-text-muted);
+  border: 1px solid var(--ui-border);
+  white-space: nowrap;
+}
+
+/* AI Contract Tab */
+.codeSnippet {
+  margin: 0;
+  padding: var(--ds-dimension-space-4);
+  border-radius: var(--ds-dimension-radius-2);
+  border: 1px solid var(--ui-border);
+  background: var(--ui-surface);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: var(--ds-font-size-2);
+  line-height: var(--ds-font-line-height-3);
+  color: var(--ui-text-primary);
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+
+.guardrailList {
+  margin: 0;
+  padding-left: var(--ds-dimension-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-dimension-space-2);
+  font-size: var(--ds-font-size-4);
+  line-height: var(--ds-font-line-height-3);
+  color: var(--ui-text-secondary);
+}
+
+.toast {
+  position: fixed;
+  right: var(--ds-dimension-space-5);
+  bottom: var(--ds-dimension-space-5);
+  z-index: 999;
+  padding: var(--ds-dimension-space-2) var(--ds-dimension-space-4);
+  border-radius: var(--ds-dimension-radius-2);
+  background: var(--ui-btn-solid-bg);
+  color: var(--ui-btn-solid-fg);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: var(--ds-font-size-2);
+}
+
+@media (max-width: 960px) {
+  .bentoGrid,
+  .twoColGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: var(--ds-dimension-space-5) var(--ds-dimension-space-4)
+      var(--ds-dimension-space-7);
+  }
+  .heroTitle {
+    font-size: calc(var(--ds-font-size-7) * 1.5);
+  }
+  .showcaseFrame {
+    padding: var(--ds-dimension-space-3);
+  }
+}

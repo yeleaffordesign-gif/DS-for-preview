@@ -1,6 +1,8 @@
 // @ts-check
 import {themes as prismThemes} from 'prism-react-renderer';
 
+const baseUrl = process.env.DOCS_BASE_URL || '/';
+
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'Design System',
@@ -8,7 +10,7 @@ const config = {
   favicon: 'img/logo.svg',
 
   url: 'https://yeleaffordesign-gif.github.io',
-  baseUrl: process.env.DOCS_BASE_URL || '/',
+  baseUrl,
   trailingSlash: false,
 
   organizationName: 'yeleaffordesign-gif',
@@ -33,7 +35,7 @@ const config = {
       /** @type {import('@docusaurus/preset-classic').Options} */
       ({
         docs: {
-          routeBasePath: '/',
+          routeBasePath: '/tokens',
           sidebarPath: './sidebars.js',
         },
         blog: false,
@@ -66,28 +68,14 @@ const config = {
             position: 'left',
           },
           {
-            to: '/ai-onboarding',
-            label: 'AI 指南',
-            position: 'left',
-          },
-          {
             to: '/tokens/color',
-            label: 'Color',
+            label: 'Components',
             position: 'left',
+            activeBaseRegex: '^/(DS-for-preview/)?tokens(/.*)?$',
           },
           {
-            to: '/tokens/dimension',
-            label: 'Dimension',
-            position: 'left',
-          },
-          {
-            to: '/tokens/typography',
-            label: 'Typography',
-            position: 'left',
-          },
-          {
-            to: '/tokens/raw-json',
-            label: 'Raw JSON',
+            to: '/ai-onboarding',
+            label: 'AI Guide',
             position: 'left',
           },
           {
@@ -99,7 +87,7 @@ const config = {
       },
       footer: {
         style: 'light',
-        copyright: `Built from <code>design-system/tokens/primitive/primitive.json</code> · <a href="https://github.com/yeleaffordesign-gif/DS-for-preview" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="${process.env.DOCS_BASE_URL || '/'}llms.txt">llms.txt</a>`,
+        copyright: `Built from <code>design-system/tokens/primitive/primitive.json</code> · <a href="https://github.com/yeleaffordesign-gif/DS-for-preview" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="${baseUrl}llms.txt">llms.txt</a>`,
       },
       prism: {
         theme: prismThemes.github,
