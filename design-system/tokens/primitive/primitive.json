@@ -1,5 +1,5 @@
 {
-  "$description": "Primitive 原子字面值（解析自提供的 CSS 令牌源文件，待审定）",
+  "$description": "Primitive 原子字面值（W3C DTCG 规范，面向长期跨平台与 name-is-contract 演进）",
   "color": {
     "gray": {
       "100": {
@@ -23,9 +23,41 @@
         "$type": "color"
       }
     },
+    "grayAlpha": {
+      "100": {
+        "$value": "rgba(26, 26, 26, 0.02)",
+        "$type": "color"
+      },
+      "200": {
+        "$value": "rgba(26, 26, 26, 0.04)",
+        "$type": "color"
+      },
+      "300": {
+        "$value": "rgba(26, 26, 26, 0.08)",
+        "$type": "color"
+      },
+      "400": {
+        "$value": "rgba(26, 26, 26, 0.16)",
+        "$type": "color"
+      }
+    },
     "green": {
       "100": {
         "$value": "#2d5a3d",
+        "$type": "color"
+      }
+    },
+    "greenAlpha": {
+      "100": {
+        "$value": "rgba(33, 92, 51, 0.08)",
+        "$type": "color"
+      },
+      "200": {
+        "$value": "rgba(33, 92, 51, 0.25)",
+        "$type": "color"
+      },
+      "300": {
+        "$value": "rgba(33, 92, 51, 0.5)",
         "$type": "color"
       }
     }
@@ -96,9 +128,35 @@
         "$value": "880px",
         "$type": "dimension"
       }
+    },
+    "gutter": {
+      "1": {
+        "$value": "clamp(24px, 5vw, 48px)",
+        "$type": "dimension"
+      }
     }
   },
   "font": {
+    "family": {
+      "serif": {
+        "$value": [
+          "Fraunces",
+          "Noto Serif SC",
+          "Georgia",
+          "serif"
+        ],
+        "$type": "fontFamily"
+      },
+      "sans": {
+        "$value": [
+          "Inter",
+          "Noto Serif SC",
+          "-apple-system",
+          "sans-serif"
+        ],
+        "$type": "fontFamily"
+      }
+    },
     "size": {
       "1": {
         "$value": "11px",
@@ -126,6 +184,28 @@
       },
       "7": {
         "$value": "20px",
+        "$type": "dimension"
+      }
+    },
+    "sizeFluid": {
+      "1": {
+        "$value": "clamp(17px, 1.4vw, 21px)",
+        "$type": "dimension"
+      },
+      "2": {
+        "$value": "clamp(20px, 2.4vw, 24px)",
+        "$type": "dimension"
+      },
+      "3": {
+        "$value": "clamp(28px, 3.5vw, 40px)",
+        "$type": "dimension"
+      },
+      "4": {
+        "$value": "clamp(34px, 5.5vw, 56px)",
+        "$type": "dimension"
+      },
+      "5": {
+        "$value": "clamp(44px, 7.5vw, 84px)",
         "$type": "dimension"
       }
     },
@@ -189,6 +269,37 @@
       "6": {
         "$value": "0.12em",
         "$type": "dimension"
+      }
+    }
+  },
+  "motion": {
+    "duration": {
+      "150": {
+        "$value": "150ms",
+        "$type": "duration"
+      },
+      "250": {
+        "$value": "250ms",
+        "$type": "duration"
+      },
+      "300": {
+        "$value": "300ms",
+        "$type": "duration"
+      },
+      "800": {
+        "$value": "800ms",
+        "$type": "duration"
+      }
+    },
+    "easing": {
+      "standard": {
+        "$value": [
+          0.25,
+          0.1,
+          0.25,
+          1
+        ],
+        "$type": "cubicBezier"
       }
     }
   }
