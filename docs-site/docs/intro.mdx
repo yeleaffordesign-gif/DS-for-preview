@@ -5,40 +5,30 @@ title: Overview 概览
 sidebar_position: 1
 ---
 
-import {TokenSummaryCards} from '@site/src/components/TokenPreview';
+import {TokenSummaryCards, EditorialSpecimen} from '@site/src/components/TokenPreview';
 
 # Design System 文档预览
 
-本站点位于仓库根目录的 `docs-site/`，与 `design-system/` 平级，直接读取 `design-system/tokens/primitive/primitive.json` 实时渲染所有 Design Tokens——保持 `design-system/` 目录完全干净独立。
+> 克制、高可读性的编辑刊物式视觉与代码基础层，面向人类设计师、前端工程师与 AI Coding Agent 的人机双读设计契约中心。
+
+本站点位于仓库根目录的 `docs-site/`，与 `design-system/` 平级，直接读取 `design-system/tokens/primitive/primitive.json` 与 `design-system/README.md` 实时渲染。
 
 <TokenSummaryCards />
 
+<EditorialSpecimen />
+
+## 当前阶段（Maturity Status）
+
+| 模块 | 路径 | 状态 | 入口 |
+| :--- | :--- | :--- | :--- |
+| Primitive Tokens | `design-system/tokens/primitive/primitive.json` | ✅ 已落地（42 项） | [Color](/tokens/color) · [Dimension](/tokens/dimension) · [Typography](/tokens/typography) |
+| 契约与治理规范 | `design-system/README.md` | ✅ 已同步 | [README 使用说明](/readme) |
+| AI 接入规范 | `docs-site/static/llms.txt` | ✅ 已就绪 | [AI Onboarding](/ai-onboarding) · [`llms.txt`](pathname:///llms.txt) |
+| Semantic Tokens | `design-system/tokens/semantic/semantic.json` | 🚧 下一步 | 空骨架已就位，待映射 alias |
+| Build CSS | `design-system/build/` | 🚧 规划中 | 待接入 Style Dictionary 编译 `tokens.css` |
+| Components | `design-system/components/` | ⏳ 规划中 | 待 semantic 与 `tokens.css` 就绪后落地 |
+
 :::info 真源与派生边界
-1. **设计侧真源**：Figma variables（或其他上游设计工具），负责设计端维护与导出。
-2. **仓库 / AI 侧单一真源**：`design-system/tokens/`（DTCG JSON）。所有代码编译、文档预览与 AI 消费都以这里为唯一输入契约。
-3. **纯派生产物（禁止手改）**：`design-system/build/`（由 Style Dictionary 编译生成的 `tokens.css` 等）。
-
-一句话：**Figma（设计真源）→ 导出 → `tokens/`（代码/AI 侧真源）→ 编译 → `build/`（再派生·只读）→ 产品消费**。
+**Figma（设计真源）→ 导出 → `tokens/`（代码/AI 侧真源·只读）→ 编译 → `build/`（再派生·只读）→ 产品消费**。  
+完整目录结构、Token 分层模型与 SemVer 变更策略请见 [README 使用说明](/readme)。
 :::
-
-## 目录分工
-
-```text
-DS-for-preview/
-├── design-system/                 # 设计系统本体（独立可拆分）
-│   ├── tokens/
-│   │   ├── primitive/
-│   │   │   └── primitive.json     # ← 本站点直接消费的 DTCG 真源
-│   │   ├── semantic/
-│   │   └── component/
-│   ├── build/                     # Style Dictionary 编译产物（只读）
-│   ├── components/                # 基础组件库
-│   └── README.md
-└── docs-site/                     # Docusaurus 文档与可视化预览站
-```
-
-## 工程铁律
-
-- **组件只消费变量**：样式只接 `var(--token)`，代码里不出现 hex 或硬编码 `px`。
-- **命名即契约**：所有 token 命名遵循 `name-is-contract`。
-- **单向依赖**：`design-system/` 绝不反向 import 产品或 `docs-site/` 的任何文件。

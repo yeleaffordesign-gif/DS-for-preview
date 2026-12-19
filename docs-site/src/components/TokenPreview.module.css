@@ -418,6 +418,90 @@
   overflow: auto;
 }
 
+.specimenWrap {
+  margin: 1.25rem 0 2rem;
+  padding: 1rem 1.15rem;
+  border-radius: 12px;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  background: var(--ifm-card-background-color);
+}
+
+.specimenHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.9rem;
+}
+
+.specimenTitle {
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.specimenSub {
+  font-size: 0.78rem;
+  color: var(--ifm-color-emphasis-600);
+  margin-top: 0.15rem;
+}
+
+.xrayBtn,
+.xrayBtnActive {
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.xrayBtn {
+  border: 1px solid var(--ifm-color-emphasis-300);
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-font-color-base);
+}
+
+.xrayBtn:hover {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
+}
+
+.xrayBtnActive {
+  border: 1px solid #2d5a3d;
+  background: #2d5a3d;
+  color: #fafaf7;
+}
+
+.specimenCanvas {
+  border: 1px solid rgba(26, 26, 26, 0.08);
+}
+
+.specimenCard {
+  border: 1px solid rgba(26, 26, 26, 0.08);
+  box-shadow: 0 2px 10px rgba(26, 26, 26, 0.03);
+}
+
+.xrayRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.xrayTag {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  background: rgba(45, 90, 61, 0.12);
+  color: #2d5a3d;
+  border: 1px dashed rgba(45, 90, 61, 0.45);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
 @media (max-width: 640px) {
   .listRow {
     flex-wrap: wrap;

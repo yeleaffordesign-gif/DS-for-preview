@@ -1,0 +1,93 @@
+# DS-for-preview — Design System Machine Summary (llms.txt)
+
+> Repository: https://github.com/yeleaffordesign-gif/DS-for-preview
+> Format: W3C Design Tokens Community Group (DTCG) JSON
+> Aesthetic: Restrained editorial publication aesthetic (#fafaf7 paper canvas, #2d5a3d accent green, warm gray ink hierarchy, 15px body base).
+
+## Repository Layout
+- `design-system/` — Standalone, dependency-free design system root (never imports product or docs-site code).
+  - `design-system/tokens/primitive/primitive.json` — Active source of truth (42 primitive tokens).
+  - `design-system/tokens/semantic/semantic.json` — Empty DTCG skeleton (next stage; aliases only).
+  - `design-system/tokens/component/` — Reserved for component-level tokens.
+  - `design-system/build/` — Reserved for Style Dictionary generated artifacts (read-only once enabled).
+  - `design-system/components/` — Reserved for UI components.
+  - `design-system/README.md` — Governance, 3-tier source-of-truth boundary, naming contract, SemVer policy.
+- `docs-site/` — Docusaurus v3 documentation & interactive preview site reading directly from `design-system/`.
+
+## Current Maturity Status
+- Primitive Tokens: READY (42 tokens in `design-system/tokens/primitive/primitive.json`)
+- Semantic Tokens: PENDING (`design-system/tokens/semantic/semantic.json` is an empty skeleton)
+- Build CSS (`design-system/build/tokens.css`): PENDING (Style Dictionary not wired yet)
+- Components (`design-system/components/`): PLANNED
+
+## Strict Rules for AI Agents
+1. Source of truth boundary: Figma variables (design source) -> `design-system/tokens/` (code/AI source of truth, read-only in Figma workflow) -> `design-system/build/` (compiled read-only output).
+2. NEVER hand-edit `design-system/build/` or bypass Figma to ad-hoc mutate tokens without explicit user instruction.
+3. NEVER hallucinate non-existent npm packages, component imports, or unbuilt CSS variables. Check Maturity Status above.
+4. Keep `design-system/` strictly one-way dependent: product and `docs-site/` may import from `design-system/`, NEVER the reverse.
+5. Follow `name-is-contract`: do not rename tokens or silently merge distinct literal values.
+6. Accessibility guardrails:
+   - `#1a1a1a` (`color.gray.500`) on `#fafaf7` (`color.gray.200`): 16.71:1 (AAA) — primary text/headings.
+   - `#5a5a55` (`color.gray.400`) on `#fafaf7` (`color.gray.200`): 6.62:1 (AA) — secondary body/captions.
+   - `#8e8e87` (`color.gray.300`) on `#fafaf7` (`color.gray.200`): 3.17:1 (AA Large only) — muted metadata only, never body text.
+   - `#2d5a3d` (`color.green.100`) on `#fafaf7` (`color.gray.200`): 7.64:1 (AAA) — brand accent/links.
+
+## Complete Primitive Token Inventory (42 tokens)
+
+### Color (6)
+- `color.gray.100` = `#ffffff` ($type: color)
+- `color.gray.200` = `#fafaf7` ($type: color)
+- `color.gray.300` = `#8e8e87` ($type: color)
+- `color.gray.400` = `#5a5a55` ($type: color)
+- `color.gray.500` = `#1a1a1a` ($type: color)
+- `color.green.100` = `#2d5a3d` ($type: color)
+
+### Dimension — Space (9)
+- `dimension.space.1` = `4px`
+- `dimension.space.2` = `8px`
+- `dimension.space.3` = `12px`
+- `dimension.space.4` = `16px`
+- `dimension.space.5` = `24px`
+- `dimension.space.6` = `32px`
+- `dimension.space.7` = `48px`
+- `dimension.space.8` = `64px`
+- `dimension.space.9` = `96px`
+
+### Dimension — Radius (5)
+- `dimension.radius.1` = `2px`
+- `dimension.radius.2` = `6px`
+- `dimension.radius.3` = `8px`
+- `dimension.radius.4` = `18px`
+- `dimension.radius.5` = `100px`
+
+### Dimension — Layout (1)
+- `dimension.layout.1` = `880px`
+
+### Font — Size (7)
+- `font.size.1` = `11px` (eyebrow / small badge only)
+- `font.size.2` = `12px` (helper text)
+- `font.size.3` = `13px` (metadata / footer)
+- `font.size.4` = `14px` (compact body)
+- `font.size.5` = `15px` (base body)
+- `font.size.6` = `17px` (large body)
+- `font.size.7` = `20px` (h4 heading)
+
+### Font — Weight (3)
+- `font.weight.1` = `300`
+- `font.weight.2` = `400`
+- `font.weight.3` = `500`
+
+### Font — Line Height (5)
+- `font.lineHeight.1` = `1.15`
+- `font.lineHeight.2` = `1.35`
+- `font.lineHeight.3` = `1.5`
+- `font.lineHeight.4` = `1.7`
+- `font.lineHeight.5` = `1.85`
+
+### Font — Letter Spacing (6)
+- `font.letterSpacing.1` = `-0.02em`
+- `font.letterSpacing.2` = `-0.005em`
+- `font.letterSpacing.3` = `0`
+- `font.letterSpacing.4` = `0.04em`
+- `font.letterSpacing.5` = `0.08em`
+- `font.letterSpacing.6` = `0.12em`

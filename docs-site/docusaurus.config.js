@@ -9,6 +9,7 @@ const config = {
 
   url: 'https://yeleaffordesign-gif.github.io',
   baseUrl: process.env.DOCS_BASE_URL || '/',
+  trailingSlash: false,
 
   organizationName: 'yeleaffordesign-gif',
   projectName: 'DS-for-preview',
@@ -65,6 +66,11 @@ const config = {
             position: 'left',
           },
           {
+            to: '/ai-onboarding',
+            label: 'AI 指南',
+            position: 'left',
+          },
+          {
             to: '/tokens/color',
             label: 'Color',
             position: 'left',
@@ -105,8 +111,10 @@ const config = {
             ],
           },
           {
-            title: 'Source of Truth',
+            title: 'AI & Source of Truth',
             items: [
+              {label: 'AI Onboarding 指南', to: '/ai-onboarding'},
+              {label: 'llms.txt 机器摘要', to: 'pathname:///llms.txt'},
               {label: 'Raw primitive.json', to: '/tokens/raw-json'},
               {
                 label: 'GitHub Repository',

@@ -3,6 +3,7 @@ const sidebars = {
   dsSidebar: [
     'intro',
     'readme',
+    'ai-onboarding',
     {
       type: 'category',
       label: 'Primitive Tokens',

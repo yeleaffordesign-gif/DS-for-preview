@@ -31,3 +31,7 @@
   --ifm-footer-background-color: #1c1e1c;
   --docusaurus-highlighted-code-line-bg: rgba(108, 180, 133, 0.16);
 }
+
+.markdown table th {
+  white-space: nowrap;
+}
