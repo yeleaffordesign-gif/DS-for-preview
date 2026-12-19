@@ -1,0 +1,195 @@
+{
+  "$description": "Primitive 原子字面值（解析自提供的 CSS 令牌源文件，待审定）",
+  "color": {
+    "gray": {
+      "100": {
+        "$value": "#ffffff",
+        "$type": "color"
+      },
+      "200": {
+        "$value": "#fafaf7",
+        "$type": "color"
+      },
+      "300": {
+        "$value": "#8e8e87",
+        "$type": "color"
+      },
+      "400": {
+        "$value": "#5a5a55",
+        "$type": "color"
+      },
+      "500": {
+        "$value": "#1a1a1a",
+        "$type": "color"
+      }
+    },
+    "green": {
+      "100": {
+        "$value": "#2d5a3d",
+        "$type": "color"
+      }
+    }
+  },
+  "dimension": {
+    "space": {
+      "1": {
+        "$value": "4px",
+        "$type": "dimension"
+      },
+      "2": {
+        "$value": "8px",
+        "$type": "dimension"
+      },
+      "3": {
+        "$value": "12px",
+        "$type": "dimension"
+      },
+      "4": {
+        "$value": "16px",
+        "$type": "dimension"
+      },
+      "5": {
+        "$value": "24px",
+        "$type": "dimension"
+      },
+      "6": {
+        "$value": "32px",
+        "$type": "dimension"
+      },
+      "7": {
+        "$value": "48px",
+        "$type": "dimension"
+      },
+      "8": {
+        "$value": "64px",
+        "$type": "dimension"
+      },
+      "9": {
+        "$value": "96px",
+        "$type": "dimension"
+      }
+    },
+    "radius": {
+      "1": {
+        "$value": "2px",
+        "$type": "dimension"
+      },
+      "2": {
+        "$value": "6px",
+        "$type": "dimension"
+      },
+      "3": {
+        "$value": "8px",
+        "$type": "dimension"
+      },
+      "4": {
+        "$value": "18px",
+        "$type": "dimension"
+      },
+      "5": {
+        "$value": "100px",
+        "$type": "dimension"
+      }
+    },
+    "layout": {
+      "1": {
+        "$value": "880px",
+        "$type": "dimension"
+      }
+    }
+  },
+  "font": {
+    "size": {
+      "1": {
+        "$value": "11px",
+        "$type": "dimension"
+      },
+      "2": {
+        "$value": "12px",
+        "$type": "dimension"
+      },
+      "3": {
+        "$value": "13px",
+        "$type": "dimension"
+      },
+      "4": {
+        "$value": "14px",
+        "$type": "dimension"
+      },
+      "5": {
+        "$value": "15px",
+        "$type": "dimension"
+      },
+      "6": {
+        "$value": "17px",
+        "$type": "dimension"
+      },
+      "7": {
+        "$value": "20px",
+        "$type": "dimension"
+      }
+    },
+    "weight": {
+      "1": {
+        "$value": 300,
+        "$type": "fontWeight"
+      },
+      "2": {
+        "$value": 400,
+        "$type": "fontWeight"
+      },
+      "3": {
+        "$value": 500,
+        "$type": "fontWeight"
+      }
+    },
+    "lineHeight": {
+      "1": {
+        "$value": 1.15,
+        "$type": "number"
+      },
+      "2": {
+        "$value": 1.35,
+        "$type": "number"
+      },
+      "3": {
+        "$value": 1.5,
+        "$type": "number"
+      },
+      "4": {
+        "$value": 1.7,
+        "$type": "number"
+      },
+      "5": {
+        "$value": 1.85,
+        "$type": "number"
+      }
+    },
+    "letterSpacing": {
+      "1": {
+        "$value": "-0.02em",
+        "$type": "dimension"
+      },
+      "2": {
+        "$value": "-0.005em",
+        "$type": "dimension"
+      },
+      "3": {
+        "$value": "0",
+        "$type": "dimension"
+      },
+      "4": {
+        "$value": "0.04em",
+        "$type": "dimension"
+      },
+      "5": {
+        "$value": "0.08em",
+        "$type": "dimension"
+      },
+      "6": {
+        "$value": "0.12em",
+        "$type": "dimension"
+      }
+    }
+  }
+}
